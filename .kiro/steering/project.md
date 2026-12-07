@@ -17,8 +17,16 @@ vectors, etc.).
   order, not meaning. Each guess is marked BEFORE ⬅️ or AFTER ➡️ the secret word in
   dictionary order; player binary-searches to the answer. Can likely reuse an
   existing 5-letter word list (e.g. from Duotrigordle). No public API.
-- **Factorle**: an original numbers game designed by the project owner. Rules TBD —
-  do not assume mechanics until specified.
+- **Worldle** (by Teuteuf Games, worldle.teuteuf.fr): daily geography game. Player
+  sees a country/territory silhouette (north-up, no labels) and has 6 guesses. Each
+  wrong guess shows distance between country centre points (km/mi), an 8-direction
+  arrow from guess toward target (no pole-crossing), and a proximity % (0% at
+  ~20,000 km antipode, 100% correct). Share grid: 5 squares, 🟩 = 20%, 🟨 = 10%,
+  ⬛ remainder (72% → 🟩🟩🟩🟨⬛). Bonus rounds (capital/flag/neighbours) out of
+  scope for v1. No public API. Planned data: mledoze/countries (names, aliases,
+  lat/lng; ODbL) + Natural Earth 1:10m Admin-0 map units (silhouettes; public
+  domain), pre-rendered to PNG for the bot (Discord can't display SVG). Should share
+  a single ISO-keyed `countries.json` with Travle.
 
 ## Where things live
 - Roadmap / open work: `IMPROVEMENTS.md` (prioritized P0/P1/P2).
