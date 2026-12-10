@@ -10,6 +10,7 @@ const GAME_LABEL: Record<string, string> = {
   travle: 'Travle',
   duotrigordle: 'Duotrigordle',
   betweenle: 'Betweenle',
+  worldle: 'Worldle',
 };
 
 function pluralDays(n: number): string {

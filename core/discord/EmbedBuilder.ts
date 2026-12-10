@@ -27,6 +27,7 @@ export class EmbedBuilder {
     travle: 0x00aa55,
     duotrigordle: 0xff6b35,
     betweenle: 0x8f3f50,
+    worldle: 0x2563eb,
     default: 0x0099ff
   } as const;
 

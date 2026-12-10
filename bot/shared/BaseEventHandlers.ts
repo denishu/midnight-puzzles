@@ -1,4 +1,4 @@
-import { Client, Events, ChatInputCommandInteraction } from 'discord.js';
+import { Client, Events, ChatInputCommandInteraction, AutocompleteInteraction } from 'discord.js';
 import { BaseCommandRegistry } from './BaseCommandRegistry';
 import { Logger } from '../../core/utils/Logger';
 
@@ -29,6 +29,10 @@ export class BaseEventHandlers {
   }
 
   private async onInteractionCreate(interaction: any): Promise<void> {
+    if (interaction.isAutocomplete?.()) {
+      await this.commandRegistry.handleAutocomplete(interaction as AutocompleteInteraction);
+      return;
+    }
     if (!interaction.isChatInputCommand()) return;
 
     this.logger.info(`Command received: ${interaction.commandName} from ${interaction.user.tag} in ${interaction.guild?.name || 'DM'}`);

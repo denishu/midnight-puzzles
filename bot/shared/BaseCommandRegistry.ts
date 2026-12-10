@@ -1,4 +1,4 @@
-import { ChatInputCommandInteraction, SlashCommandBuilder } from 'discord.js';
+import { AutocompleteInteraction, ChatInputCommandInteraction, SlashCommandBuilder } from 'discord.js';
 import { Logger } from '../../core/utils/Logger';
 
 export interface CommandOption {
@@ -7,6 +7,11 @@ export interface CommandOption {
   type: 'STRING' | 'INTEGER' | 'BOOLEAN' | 'USER' | 'CHANNEL' | 'ROLE';
   required?: boolean;
   choices?: { name: string; value: string | number }[];
+  /**
+   * STRING only: Discord asks the bot for suggestions as the user types. The
+   * command must define `autocomplete`. Cannot be combined with `choices`.
+   */
+  autocomplete?: boolean;
 }
 
 export interface CommandDefinition {
@@ -14,6 +19,8 @@ export interface CommandDefinition {
   description: string;
   options?: CommandOption[];
   handler: (interaction: ChatInputCommandInteraction) => Promise<void>;
+  /** Responds with suggestions for options marked `autocomplete: true`. */
+  autocomplete?: (interaction: AutocompleteInteraction) => Promise<void>;
 }
 
 export class BaseCommandRegistry {
@@ -62,6 +69,24 @@ export class BaseCommandRegistry {
     }
   }
 
+  /**
+   * Answer an autocomplete request. Failures respond with no suggestions rather
+   * than throwing: Discord only waits 3 seconds and shows nothing either way.
+   */
+  public async handleAutocomplete(interaction: AutocompleteInteraction): Promise<void> {
+    const command = this.commands.get(interaction.commandName);
+    try {
+      if (!command?.autocomplete) {
+        await interaction.respond([]);
+        return;
+      }
+      await command.autocomplete(interaction);
+    } catch (error) {
+      this.logger.error(`Error handling autocomplete for ${interaction.commandName}:`, error);
+      if (!interaction.responded) await interaction.respond([]).catch(() => undefined);
+    }
+  }
+
   public getCommandsForDeployment(): any[] {
     return Array.from(this.commands.values()).map(command => {
       const builder = new SlashCommandBuilder()
@@ -77,7 +102,9 @@ export class BaseCommandRegistry {
                    .setDescription(option.description)
                    .setRequired(option.required ?? false);
                 
-                if (option.choices) {
+                if (option.autocomplete) {
+                  opt.setAutocomplete(true);
+                } else if (option.choices) {
                   opt.addChoices(...option.choices.map(choice => ({
                     name: choice.name,
                     value: choice.value as string
