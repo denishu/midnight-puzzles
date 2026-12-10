@@ -54,6 +54,7 @@ data/dictionaries/rankings-840b.json
 *.vec
 *.bin
 
+data/raw/
 # Docker
 .dockerignore
 

@@ -1,0 +1,3022 @@
+{
+  "ad": {
+    "name": "Andorra",
+    "aliases": [
+      "principality of andorra",
+      "principat dandorra"
+    ],
+    "lat": 42.5,
+    "lng": 1.5,
+    "area": 468,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ae": {
+    "name": "United Arab Emirates",
+    "aliases": [
+      "emirates",
+      "uae"
+    ],
+    "lat": 24,
+    "lng": 54,
+    "area": 83600,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "af": {
+    "name": "Afghanistan",
+    "aliases": [
+      "afganistan",
+      "islamic republic of afghanistan"
+    ],
+    "lat": 33,
+    "lng": 65,
+    "area": 652230,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ag": {
+    "name": "Antigua and Barbuda",
+    "aliases": [
+      "antigua"
+    ],
+    "lat": 17.05,
+    "lng": -61.8,
+    "area": 442,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ai": {
+    "name": "Anguilla",
+    "aliases": [],
+    "lat": 18.25,
+    "lng": -63.16666666,
+    "area": 91,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "al": {
+    "name": "Albania",
+    "aliases": [
+      "republic of albania",
+      "shqiperi",
+      "shqiperia",
+      "shqipnia"
+    ],
+    "lat": 41,
+    "lng": 20,
+    "area": 28748,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "am": {
+    "name": "Armenia",
+    "aliases": [
+      "hayastan",
+      "republic of armenia"
+    ],
+    "lat": 40,
+    "lng": 45,
+    "area": 29743,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ao": {
+    "name": "Angola",
+    "aliases": [
+      "publika de an la",
+      "republic of angola",
+      "republica de angola"
+    ],
+    "lat": -12.5,
+    "lng": 18.5,
+    "area": 1246700,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "aq": {
+    "name": "Antarctica",
+    "aliases": [],
+    "lat": -90,
+    "lng": 0,
+    "area": 14000000,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "ar": {
+    "name": "Argentina",
+    "aliases": [
+      "argentine republic",
+      "republica argentina"
+    ],
+    "lat": -34,
+    "lng": -64,
+    "area": 2780400,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "as": {
+    "name": "American Samoa",
+    "aliases": [
+      "amelika samoa",
+      "amerika samoa",
+      "samoa amelika"
+    ],
+    "lat": -14.33333333,
+    "lng": -170,
+    "area": 199,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "at": {
+    "name": "Austria",
+    "aliases": [
+      "oesterreich",
+      "osterreich",
+      "republic of austria"
+    ],
+    "lat": 47.33333333,
+    "lng": 13.33333333,
+    "area": 83871,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "au": {
+    "name": "Australia",
+    "aliases": [
+      "commonwealth of australia"
+    ],
+    "lat": -27,
+    "lng": 133,
+    "area": 7692024,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "aw": {
+    "name": "Aruba",
+    "aliases": [],
+    "lat": 12.5,
+    "lng": -69.96666666,
+    "area": 180,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "ax": {
+    "name": "Åland Islands",
+    "aliases": [
+      "aaland",
+      "ahvenanmaa",
+      "aland"
+    ],
+    "lat": 60.116667,
+    "lng": 19.9,
+    "area": 1580,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "az": {
+    "name": "Azerbaijan",
+    "aliases": [
+      "az rbaycan respublikas",
+      "republic of azerbaijan"
+    ],
+    "lat": 40.5,
+    "lng": 47.5,
+    "area": 86600,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ba": {
+    "name": "Bosnia and Herzegovina",
+    "aliases": [
+      "bosnia",
+      "bosnia herzegovina"
+    ],
+    "lat": 44,
+    "lng": 18,
+    "area": 51209,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "bb": {
+    "name": "Barbados",
+    "aliases": [],
+    "lat": 13.16666666,
+    "lng": -59.53333333,
+    "area": 430,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "bd": {
+    "name": "Bangladesh",
+    "aliases": [
+      "gonoprojatontri bangladesh",
+      "peoples republic of bangladesh"
+    ],
+    "lat": 24,
+    "lng": 90,
+    "area": 147570,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "be": {
+    "name": "Belgium",
+    "aliases": [
+      "belgie",
+      "belgien",
+      "belgique",
+      "kingdom of belgium",
+      "konigreich belgien",
+      "koninkrijk belgie",
+      "royaume de belgique"
+    ],
+    "lat": 50.83333333,
+    "lng": 4,
+    "area": 30528,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "bf": {
+    "name": "Burkina Faso",
+    "aliases": [],
+    "lat": 13,
+    "lng": -2,
+    "area": 272967,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "bg": {
+    "name": "Bulgaria",
+    "aliases": [
+      "republic of bulgaria"
+    ],
+    "lat": 43,
+    "lng": 25,
+    "area": 110879,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "bh": {
+    "name": "Bahrain",
+    "aliases": [
+      "kingdom of bahrain",
+      "mamlakat al bahrayn"
+    ],
+    "lat": 26,
+    "lng": 50.55,
+    "area": 765,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "bi": {
+    "name": "Burundi",
+    "aliases": [
+      "republic of burundi",
+      "republika yuburundi",
+      "republique du burundi"
+    ],
+    "lat": -3.5,
+    "lng": 30,
+    "area": 27834,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "bj": {
+    "name": "Benin",
+    "aliases": [
+      "republic of benin",
+      "republique du benin"
+    ],
+    "lat": 9.5,
+    "lng": 2.25,
+    "area": 112622,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "bl": {
+    "name": "Saint Barthélemy",
+    "aliases": [
+      "collectivite de saint barthelemy",
+      "collectivity of saint barthelemy"
+    ],
+    "lat": 18.5,
+    "lng": -63.41666666,
+    "area": 21,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "bm": {
+    "name": "Bermuda",
+    "aliases": [
+      "bermudas",
+      "islands of bermuda",
+      "somers isles"
+    ],
+    "lat": 32.33333333,
+    "lng": -64.75,
+    "area": 54,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "bn": {
+    "name": "Brunei",
+    "aliases": [
+      "abode of peace",
+      "brunei darussalam",
+      "nation of brunei",
+      "nation of brunei abode of peace"
+    ],
+    "lat": 4.5,
+    "lng": 114.66666666,
+    "area": 5765,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "bo": {
+    "name": "Bolivia",
+    "aliases": [
+      "bolivia plurinational state of",
+      "buliwya",
+      "buliwya mamallaqta",
+      "estado plurinacional de bolivia",
+      "plurinational state of bolivia",
+      "teta volivia",
+      "wuliwya",
+      "wuliwya suyu"
+    ],
+    "lat": -17,
+    "lng": -65,
+    "area": 1098581,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "bq": {
+    "name": "Caribbean Netherlands",
+    "aliases": [
+      "bes islands",
+      "bonaire sint eustatius and saba"
+    ],
+    "lat": 12.18,
+    "lng": -68.25,
+    "area": 328,
+    "inAnswerPool": false,
+    "hasShape": false
+  },
+  "br": {
+    "name": "Brazil",
+    "aliases": [
+      "brasil",
+      "federative republic of brazil",
+      "republica federativa do brasil"
+    ],
+    "lat": -10,
+    "lng": -55,
+    "area": 8515767,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "bs": {
+    "name": "Bahamas",
+    "aliases": [
+      "commonwealth of the bahamas"
+    ],
+    "lat": 24.25,
+    "lng": -76,
+    "area": 13943,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "bt": {
+    "name": "Bhutan",
+    "aliases": [
+      "kingdom of bhutan"
+    ],
+    "lat": 27.5,
+    "lng": 90.5,
+    "area": 38394,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "bv": {
+    "name": "Bouvet Island",
+    "aliases": [
+      "bouvet ya"
+    ],
+    "lat": -54.43333333,
+    "lng": 3.4,
+    "area": 49,
+    "inAnswerPool": false,
+    "hasShape": false
+  },
+  "bw": {
+    "name": "Botswana",
+    "aliases": [
+      "lefatshe la botswana",
+      "republic of botswana"
+    ],
+    "lat": -22,
+    "lng": 24,
+    "area": 582000,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "by": {
+    "name": "Belarus",
+    "aliases": [
+      "bielarus",
+      "republic of belarus"
+    ],
+    "lat": 53,
+    "lng": 28,
+    "area": 207600,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "bz": {
+    "name": "Belize",
+    "aliases": [],
+    "lat": 17.25,
+    "lng": -88.75,
+    "area": 22966,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ca": {
+    "name": "Canada",
+    "aliases": [],
+    "lat": 60,
+    "lng": -95,
+    "area": 9984670,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "cc": {
+    "name": "Cocos (Keeling) Islands",
+    "aliases": [
+      "cocos islands",
+      "keeling islands",
+      "territory of the cocos keeling islands"
+    ],
+    "lat": -12.5,
+    "lng": 96.83333333,
+    "area": 14,
+    "inAnswerPool": false,
+    "hasShape": false
+  },
+  "cd": {
+    "name": "DR Congo",
+    "aliases": [
+      "congo kinshasa",
+      "congo the democratic republic of the",
+      "democratic republic of congo",
+      "democratic republic of the congo",
+      "drc"
+    ],
+    "lat": 0,
+    "lng": 25,
+    "area": 2344858,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "cf": {
+    "name": "Central African Republic",
+    "aliases": [
+      "car",
+      "republique centrafricaine"
+    ],
+    "lat": 7,
+    "lng": 21,
+    "area": 622984,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "cg": {
+    "name": "Congo",
+    "aliases": [
+      "congo brazzaville",
+      "republic of the congo"
+    ],
+    "lat": -1,
+    "lng": 15,
+    "area": 342000,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ch": {
+    "name": "Switzerland",
+    "aliases": [
+      "schweiz",
+      "suisse",
+      "svizra",
+      "svizzera",
+      "swiss confederation"
+    ],
+    "lat": 47,
+    "lng": 8,
+    "area": 41284,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ci": {
+    "name": "Ivory Coast",
+    "aliases": [
+      "cote divoire",
+      "republic of cote divoire",
+      "republique de cote divoire"
+    ],
+    "lat": 8,
+    "lng": -5,
+    "area": 322463,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ck": {
+    "name": "Cook Islands",
+    "aliases": [
+      "kuki airani"
+    ],
+    "lat": -21.23333333,
+    "lng": -159.76666666,
+    "area": 236,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "cl": {
+    "name": "Chile",
+    "aliases": [
+      "republic of chile",
+      "republica de chile"
+    ],
+    "lat": -30,
+    "lng": -71,
+    "area": 756102,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "cm": {
+    "name": "Cameroon",
+    "aliases": [
+      "republic of cameroon",
+      "republique du cameroun"
+    ],
+    "lat": 6,
+    "lng": 12,
+    "area": 475442,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "cn": {
+    "name": "China",
+    "aliases": [
+      "peoples republic of china",
+      "zhongguo",
+      "zhonghua",
+      "zhonghua renmin gongheguo"
+    ],
+    "lat": 35,
+    "lng": 105,
+    "area": 9706961,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "co": {
+    "name": "Colombia",
+    "aliases": [
+      "republic of colombia",
+      "republica de colombia"
+    ],
+    "lat": 4,
+    "lng": -72,
+    "area": 1141748,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "cr": {
+    "name": "Costa Rica",
+    "aliases": [
+      "republic of costa rica",
+      "republica de costa rica"
+    ],
+    "lat": 10,
+    "lng": -84,
+    "area": 51100,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "cu": {
+    "name": "Cuba",
+    "aliases": [
+      "republic of cuba",
+      "republica de cuba"
+    ],
+    "lat": 21.5,
+    "lng": -80,
+    "area": 109884,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "cv": {
+    "name": "Cape Verde",
+    "aliases": [
+      "cabo verde",
+      "republic of cabo verde",
+      "republica de cabo verde"
+    ],
+    "lat": 16,
+    "lng": -24,
+    "area": 4033,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "cw": {
+    "name": "Curaçao",
+    "aliases": [
+      "country of curacao",
+      "korsou",
+      "land curacao",
+      "pais korsou"
+    ],
+    "lat": 12.116667,
+    "lng": -68.933333,
+    "area": 444,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "cx": {
+    "name": "Christmas Island",
+    "aliases": [
+      "territory of christmas island"
+    ],
+    "lat": -10.5,
+    "lng": 105.66666666,
+    "area": 135,
+    "inAnswerPool": false,
+    "hasShape": false
+  },
+  "cy": {
+    "name": "Cyprus",
+    "aliases": [
+      "k br s",
+      "k br s cumhuriyeti",
+      "kypros",
+      "republic of cyprus"
+    ],
+    "lat": 35,
+    "lng": 33,
+    "area": 9251,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "cz": {
+    "name": "Czechia",
+    "aliases": [
+      "ceska republika",
+      "cesko",
+      "czech republic"
+    ],
+    "lat": 49.75,
+    "lng": 15.5,
+    "area": 78865,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "de": {
+    "name": "Germany",
+    "aliases": [
+      "bundesrepublik deutschland",
+      "federal republic of germany"
+    ],
+    "lat": 51,
+    "lng": 9,
+    "area": 357114,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "dj": {
+    "name": "Djibouti",
+    "aliases": [
+      "gabuuti",
+      "gabuutih ummuuno",
+      "jabuuti",
+      "jamhuuriyadda jabuuti",
+      "republic of djibouti",
+      "republique de djibouti"
+    ],
+    "lat": 11.5,
+    "lng": 43,
+    "area": 23200,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "dk": {
+    "name": "Denmark",
+    "aliases": [
+      "danmark",
+      "kingdom of denmark",
+      "kongeriget danmark"
+    ],
+    "lat": 56,
+    "lng": 10,
+    "area": 43094,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "dm": {
+    "name": "Dominica",
+    "aliases": [
+      "commonwealth of dominica",
+      "dominique",
+      "wai tu kubuli"
+    ],
+    "lat": 15.41666666,
+    "lng": -61.33333333,
+    "area": 751,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "do": {
+    "name": "Dominican Republic",
+    "aliases": [],
+    "lat": 19,
+    "lng": -70.66666666,
+    "area": 48671,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "dz": {
+    "name": "Algeria",
+    "aliases": [
+      "algerie",
+      "dzayer",
+      "peoples democratic republic of algeria"
+    ],
+    "lat": 28,
+    "lng": 3,
+    "area": 2381741,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ec": {
+    "name": "Ecuador",
+    "aliases": [
+      "republic of ecuador",
+      "republica del ecuador"
+    ],
+    "lat": -2,
+    "lng": -77.5,
+    "area": 276841,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ee": {
+    "name": "Estonia",
+    "aliases": [
+      "eesti",
+      "eesti vabariik",
+      "republic of estonia"
+    ],
+    "lat": 59,
+    "lng": 26,
+    "area": 45227,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "eg": {
+    "name": "Egypt",
+    "aliases": [
+      "arab republic of egypt"
+    ],
+    "lat": 27,
+    "lng": 30,
+    "area": 1002450,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "eh": {
+    "name": "Western Sahara",
+    "aliases": [
+      "sahrawi arab democratic republic",
+      "tanezroft tutrimt"
+    ],
+    "lat": 24.5,
+    "lng": -13,
+    "area": 266000,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "er": {
+    "name": "Eritrea",
+    "aliases": [
+      "dawlat iritriya",
+      "ertra",
+      "iritriya",
+      "state of eritrea"
+    ],
+    "lat": 15,
+    "lng": 39,
+    "area": 117600,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "es": {
+    "name": "Spain",
+    "aliases": [
+      "kingdom of spain",
+      "reino de espana"
+    ],
+    "lat": 40,
+    "lng": -4,
+    "area": 505992,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "et": {
+    "name": "Ethiopia",
+    "aliases": [
+      "federal democratic republic of ethiopia",
+      "ityoppya"
+    ],
+    "lat": 8,
+    "lng": 38,
+    "area": 1104300,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "fi": {
+    "name": "Finland",
+    "aliases": [
+      "republic of finland",
+      "republiken finland",
+      "suomen tasavalta",
+      "suomi"
+    ],
+    "lat": 64,
+    "lng": 26,
+    "area": 338424,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "fj": {
+    "name": "Fiji",
+    "aliases": [
+      "fiji ganarajya",
+      "matanitu ko viti",
+      "republic of fiji",
+      "viti"
+    ],
+    "lat": -18,
+    "lng": 175,
+    "area": 18272,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "fk": {
+    "name": "Falkland Islands",
+    "aliases": [
+      "falkland islands malvinas",
+      "islas malvinas"
+    ],
+    "lat": -51.75,
+    "lng": -59,
+    "area": 12173,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "fm": {
+    "name": "Micronesia",
+    "aliases": [
+      "federated states of micronesia",
+      "micronesia federated states of"
+    ],
+    "lat": 6.91666666,
+    "lng": 158.25,
+    "area": 702,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "fo": {
+    "name": "Faroe Islands",
+    "aliases": [
+      "f r erne",
+      "f royar",
+      "faeroe islands"
+    ],
+    "lat": 62,
+    "lng": -7,
+    "area": 1393,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "fr": {
+    "name": "France",
+    "aliases": [
+      "french republic",
+      "republique francaise"
+    ],
+    "lat": 46,
+    "lng": 2,
+    "area": 551695,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ga": {
+    "name": "Gabon",
+    "aliases": [
+      "gabonese republic",
+      "republique gabonaise"
+    ],
+    "lat": -1,
+    "lng": 11.75,
+    "area": 267668,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "gb": {
+    "name": "United Kingdom",
+    "aliases": [
+      "britain",
+      "great britain",
+      "uk",
+      "united kingdom of great britain and northern ireland"
+    ],
+    "lat": 54,
+    "lng": -2,
+    "area": 242900,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "gd": {
+    "name": "Grenada",
+    "aliases": [],
+    "lat": 12.11666666,
+    "lng": -61.66666666,
+    "area": 344,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ge": {
+    "name": "Georgia",
+    "aliases": [
+      "sakartvelo"
+    ],
+    "lat": 42,
+    "lng": 43.5,
+    "area": 69700,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "gf": {
+    "name": "French Guiana",
+    "aliases": [
+      "guiana",
+      "guyane"
+    ],
+    "lat": 4,
+    "lng": -53,
+    "area": 83534,
+    "inAnswerPool": false,
+    "hasShape": false
+  },
+  "gg": {
+    "name": "Guernsey",
+    "aliases": [
+      "bailiwick of guernsey",
+      "bailliage de guernesey"
+    ],
+    "lat": 49.46666666,
+    "lng": -2.58333333,
+    "area": 78,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "gh": {
+    "name": "Ghana",
+    "aliases": [
+      "republic of ghana"
+    ],
+    "lat": 8,
+    "lng": -2,
+    "area": 238533,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "gi": {
+    "name": "Gibraltar",
+    "aliases": [],
+    "lat": 36.13333333,
+    "lng": -5.35,
+    "area": 6,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "gl": {
+    "name": "Greenland",
+    "aliases": [
+      "gr nland"
+    ],
+    "lat": 72,
+    "lng": -40,
+    "area": 2166086,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "gm": {
+    "name": "Gambia",
+    "aliases": [
+      "republic of the gambia"
+    ],
+    "lat": 13.46666666,
+    "lng": -16.56666666,
+    "area": 10689,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "gn": {
+    "name": "Guinea",
+    "aliases": [
+      "republic of guinea",
+      "republique de guinee"
+    ],
+    "lat": 11,
+    "lng": -10,
+    "area": 245857,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "gp": {
+    "name": "Guadeloupe",
+    "aliases": [
+      "gwadloup"
+    ],
+    "lat": 16.25,
+    "lng": -61.583333,
+    "area": 1628,
+    "inAnswerPool": false,
+    "hasShape": false
+  },
+  "gq": {
+    "name": "Equatorial Guinea",
+    "aliases": [
+      "republic of equatorial guinea",
+      "republica da guine equatorial",
+      "republica de guinea ecuatorial",
+      "republique de guinee equatoriale"
+    ],
+    "lat": 2,
+    "lng": 10,
+    "area": 28051,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "gr": {
+    "name": "Greece",
+    "aliases": [
+      "ellada",
+      "hellenic republic"
+    ],
+    "lat": 39,
+    "lng": 22,
+    "area": 131990,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "gs": {
+    "name": "South Georgia",
+    "aliases": [
+      "south georgia and the south sandwich islands"
+    ],
+    "lat": -54.5,
+    "lng": -37,
+    "area": 3903,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "gt": {
+    "name": "Guatemala",
+    "aliases": [
+      "republic of guatemala"
+    ],
+    "lat": 15.5,
+    "lng": -90.25,
+    "area": 108889,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "gu": {
+    "name": "Guam",
+    "aliases": [
+      "guahan"
+    ],
+    "lat": 13.46666666,
+    "lng": 144.78333333,
+    "area": 549,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "gw": {
+    "name": "Guinea-Bissau",
+    "aliases": [
+      "republic of guinea bissau",
+      "republica da guine bissau"
+    ],
+    "lat": 12,
+    "lng": -15,
+    "area": 36125,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "gy": {
+    "name": "Guyana",
+    "aliases": [
+      "co operative republic of guyana"
+    ],
+    "lat": 5,
+    "lng": -59,
+    "area": 214969,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "hk": {
+    "name": "Hong Kong",
+    "aliases": [
+      "hong kong special administrative region of the peoples republic of china"
+    ],
+    "lat": 22.267,
+    "lng": 114.188,
+    "area": 1104,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "hm": {
+    "name": "Heard Island and McDonald Islands",
+    "aliases": [],
+    "lat": -53.1,
+    "lng": 72.51666666,
+    "area": 412,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "hn": {
+    "name": "Honduras",
+    "aliases": [
+      "republic of honduras",
+      "republica de honduras"
+    ],
+    "lat": 15,
+    "lng": -86.5,
+    "area": 112492,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "hr": {
+    "name": "Croatia",
+    "aliases": [
+      "hrvatska",
+      "republic of croatia",
+      "republika hrvatska"
+    ],
+    "lat": 45.16666666,
+    "lng": 15.5,
+    "area": 56594,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ht": {
+    "name": "Haiti",
+    "aliases": [
+      "repiblik ayiti",
+      "republic of haiti",
+      "republique dhaiti"
+    ],
+    "lat": 19,
+    "lng": -72.41666666,
+    "area": 27750,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "hu": {
+    "name": "Hungary",
+    "aliases": [],
+    "lat": 47,
+    "lng": 20,
+    "area": 93028,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "id": {
+    "name": "Indonesia",
+    "aliases": [
+      "republic of indonesia",
+      "republik indonesia"
+    ],
+    "lat": -5,
+    "lng": 120,
+    "area": 1904569,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ie": {
+    "name": "Ireland",
+    "aliases": [
+      "eire",
+      "poblacht na heireann",
+      "republic of ireland"
+    ],
+    "lat": 53,
+    "lng": -8,
+    "area": 70273,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "il": {
+    "name": "Israel",
+    "aliases": [
+      "medinat yisrael",
+      "state of israel"
+    ],
+    "lat": 31.47,
+    "lng": 35.13,
+    "area": 20770,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "im": {
+    "name": "Isle of Man",
+    "aliases": [
+      "ellan vannin",
+      "mann",
+      "mannin"
+    ],
+    "lat": 54.25,
+    "lng": -4.5,
+    "area": 572,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "in": {
+    "name": "India",
+    "aliases": [
+      "bharat",
+      "bharat ganrajya",
+      "republic of india"
+    ],
+    "lat": 20,
+    "lng": 77,
+    "area": 3287590,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "io": {
+    "name": "British Indian Ocean Territory",
+    "aliases": [],
+    "lat": -6,
+    "lng": 71.5,
+    "area": 60,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "iq": {
+    "name": "Iraq",
+    "aliases": [
+      "jumhuriyyat al iraq",
+      "republic of iraq"
+    ],
+    "lat": 33,
+    "lng": 44,
+    "area": 438317,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ir": {
+    "name": "Iran",
+    "aliases": [
+      "iran islamic republic of",
+      "islamic republic of iran",
+      "jomhuri ye eslami ye iran"
+    ],
+    "lat": 32,
+    "lng": 53,
+    "area": 1648195,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "is": {
+    "name": "Iceland",
+    "aliases": [
+      "island",
+      "ly veldi island",
+      "republic of iceland"
+    ],
+    "lat": 65,
+    "lng": -18,
+    "area": 103000,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "it": {
+    "name": "Italy",
+    "aliases": [
+      "italian republic",
+      "repubblica italiana"
+    ],
+    "lat": 42.83333333,
+    "lng": 12.83333333,
+    "area": 301336,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "je": {
+    "name": "Jersey",
+    "aliases": [
+      "bailiwick of jersey",
+      "bailliage de jerri",
+      "bailliage de jersey"
+    ],
+    "lat": 49.25,
+    "lng": -2.16666666,
+    "area": 116,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "jm": {
+    "name": "Jamaica",
+    "aliases": [],
+    "lat": 18.25,
+    "lng": -77.5,
+    "area": 10991,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "jo": {
+    "name": "Jordan",
+    "aliases": [
+      "al mamlakah al urduniyah al hashimiyah",
+      "hashemite kingdom of jordan"
+    ],
+    "lat": 31,
+    "lng": 36,
+    "area": 89342,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "jp": {
+    "name": "Japan",
+    "aliases": [
+      "nihon",
+      "nippon"
+    ],
+    "lat": 36,
+    "lng": 138,
+    "area": 377930,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ke": {
+    "name": "Kenya",
+    "aliases": [
+      "jamhuri ya kenya",
+      "republic of kenya"
+    ],
+    "lat": 1,
+    "lng": 38,
+    "area": 580367,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "kg": {
+    "name": "Kyrgyzstan",
+    "aliases": [
+      "kyrgyz republic",
+      "kyrgyz respublikasy"
+    ],
+    "lat": 41,
+    "lng": 75,
+    "area": 199951,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "kh": {
+    "name": "Cambodia",
+    "aliases": [
+      "kingdom of cambodia"
+    ],
+    "lat": 13,
+    "lng": 105,
+    "area": 181035,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ki": {
+    "name": "Kiribati",
+    "aliases": [
+      "independent and sovereign republic of kiribati",
+      "republic of kiribati",
+      "ribaberiki kiribati"
+    ],
+    "lat": 1.41666666,
+    "lng": 173,
+    "area": 811,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "km": {
+    "name": "Comoros",
+    "aliases": [
+      "al ittihad al qumuri",
+      "udzima wa komori",
+      "union des comores",
+      "union of the comoros"
+    ],
+    "lat": -12.16666666,
+    "lng": 44.25,
+    "area": 1862,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "kn": {
+    "name": "Saint Kitts and Nevis",
+    "aliases": [
+      "federation of saint christopher and nevis",
+      "saint kitts"
+    ],
+    "lat": 17.33333333,
+    "lng": -62.75,
+    "area": 261,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "kp": {
+    "name": "North Korea",
+    "aliases": [
+      "choson minjujuui inmin konghwaguk",
+      "democratic peoples republic of korea",
+      "dprk",
+      "korea democratic peoples republic of"
+    ],
+    "lat": 40,
+    "lng": 127,
+    "area": 120538,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "kr": {
+    "name": "South Korea",
+    "aliases": [
+      "korea",
+      "korea republic of",
+      "republic of korea"
+    ],
+    "lat": 37,
+    "lng": 127.5,
+    "area": 100210,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "kw": {
+    "name": "Kuwait",
+    "aliases": [
+      "dawlat al kuwait",
+      "state of kuwait"
+    ],
+    "lat": 29.5,
+    "lng": 45.75,
+    "area": 17818,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ky": {
+    "name": "Cayman Islands",
+    "aliases": [],
+    "lat": 19.5,
+    "lng": -80.5,
+    "area": 264,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "kz": {
+    "name": "Kazakhstan",
+    "aliases": [
+      "qazaqstan",
+      "qazaqstan respublikas",
+      "republic of kazakhstan",
+      "respublika kazakhstan"
+    ],
+    "lat": 48,
+    "lng": 68,
+    "area": 2724900,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "la": {
+    "name": "Laos",
+    "aliases": [
+      "lao",
+      "lao pdr",
+      "lao peoples democratic republic",
+      "sathalanalat paxathipatai paxaxon lao"
+    ],
+    "lat": 18,
+    "lng": 105,
+    "area": 236800,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "lb": {
+    "name": "Lebanon",
+    "aliases": [
+      "al jumhuriyah al libnaniyah",
+      "lebanese republic"
+    ],
+    "lat": 33.83333333,
+    "lng": 35.83333333,
+    "area": 10452,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "lc": {
+    "name": "Saint Lucia",
+    "aliases": [],
+    "lat": 13.88333333,
+    "lng": -60.96666666,
+    "area": 616,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "li": {
+    "name": "Liechtenstein",
+    "aliases": [
+      "furstentum liechtenstein",
+      "principality of liechtenstein"
+    ],
+    "lat": 47.26666666,
+    "lng": 9.53333333,
+    "area": 160,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "lk": {
+    "name": "Sri Lanka",
+    "aliases": [
+      "democratic socialist republic of sri lanka",
+      "ilankai"
+    ],
+    "lat": 7,
+    "lng": 81,
+    "area": 65610,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "lr": {
+    "name": "Liberia",
+    "aliases": [
+      "republic of liberia"
+    ],
+    "lat": 6.5,
+    "lng": -9.5,
+    "area": 111369,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ls": {
+    "name": "Lesotho",
+    "aliases": [
+      "kingdom of lesotho",
+      "muso oa lesotho"
+    ],
+    "lat": -29.5,
+    "lng": 28.5,
+    "area": 30355,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "lt": {
+    "name": "Lithuania",
+    "aliases": [
+      "lietuvos respublika",
+      "republic of lithuania"
+    ],
+    "lat": 56,
+    "lng": 24,
+    "area": 65300,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "lu": {
+    "name": "Luxembourg",
+    "aliases": [
+      "grand duche de luxembourg",
+      "grand duchy of luxembourg",
+      "gro herzogtum luxemburg",
+      "groussherzogtum letzebuerg"
+    ],
+    "lat": 49.75,
+    "lng": 6.16666666,
+    "area": 2586,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "lv": {
+    "name": "Latvia",
+    "aliases": [
+      "latvijas republika",
+      "republic of latvia"
+    ],
+    "lat": 57,
+    "lng": 25,
+    "area": 64559,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ly": {
+    "name": "Libya",
+    "aliases": [
+      "dawlat libya",
+      "state of libya"
+    ],
+    "lat": 25,
+    "lng": 17,
+    "area": 1759540,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ma": {
+    "name": "Morocco",
+    "aliases": [
+      "al mamlakah al magribiyah",
+      "kingdom of morocco"
+    ],
+    "lat": 32,
+    "lng": -5,
+    "area": 446550,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "mc": {
+    "name": "Monaco",
+    "aliases": [
+      "principality of monaco",
+      "principaute de monaco"
+    ],
+    "lat": 43.73333333,
+    "lng": 7.4,
+    "area": 2.02,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "md": {
+    "name": "Moldova",
+    "aliases": [
+      "moldova republic of",
+      "republic of moldova",
+      "republica moldova"
+    ],
+    "lat": 47,
+    "lng": 29,
+    "area": 33846,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "me": {
+    "name": "Montenegro",
+    "aliases": [
+      "crna gora"
+    ],
+    "lat": 42.5,
+    "lng": 19.3,
+    "area": 13812,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "mf": {
+    "name": "Saint Martin",
+    "aliases": [
+      "collectivite de saint martin",
+      "collectivity of saint martin",
+      "saint martin french part"
+    ],
+    "lat": 18.08333333,
+    "lng": -63.95,
+    "area": 53,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "mg": {
+    "name": "Madagascar",
+    "aliases": [
+      "repoblikani madagasikara",
+      "republic of madagascar",
+      "republique de madagascar"
+    ],
+    "lat": -20,
+    "lng": 47,
+    "area": 587041,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "mh": {
+    "name": "Marshall Islands",
+    "aliases": [
+      "aolepan aorokin majel",
+      "republic of the marshall islands"
+    ],
+    "lat": 9,
+    "lng": 168,
+    "area": 181,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "mk": {
+    "name": "North Macedonia",
+    "aliases": [
+      "former yugoslav republic of macedonia",
+      "macedonia",
+      "macedonia the former yugoslav republic of",
+      "republic of north macedonia"
+    ],
+    "lat": 41.83333333,
+    "lng": 22,
+    "area": 25713,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ml": {
+    "name": "Mali",
+    "aliases": [
+      "republic of mali",
+      "republique du mali"
+    ],
+    "lat": 17,
+    "lng": -4,
+    "area": 1240192,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "mm": {
+    "name": "Myanmar",
+    "aliases": [
+      "burma",
+      "pyidaunzu thanmada myama nainngandaw",
+      "republic of the union of myanmar"
+    ],
+    "lat": 22,
+    "lng": 98,
+    "area": 676578,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "mn": {
+    "name": "Mongolia",
+    "aliases": [],
+    "lat": 46,
+    "lng": 105,
+    "area": 1564110,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "mo": {
+    "name": "Macau",
+    "aliases": [
+      "macao",
+      "macao special administrative region of the peoples republic of china",
+      "regiao administrativa especial de macau da republica popular da china"
+    ],
+    "lat": 22.16666666,
+    "lng": 113.55,
+    "area": 30,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "mp": {
+    "name": "Northern Mariana Islands",
+    "aliases": [
+      "commonwealth of the northern mariana islands",
+      "sankattan siha na islas marianas"
+    ],
+    "lat": 15.2,
+    "lng": 145.75,
+    "area": 464,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "mq": {
+    "name": "Martinique",
+    "aliases": [],
+    "lat": 14.666667,
+    "lng": -61,
+    "area": 1128,
+    "inAnswerPool": false,
+    "hasShape": false
+  },
+  "mr": {
+    "name": "Mauritania",
+    "aliases": [
+      "al jumhuriyyah al islamiyyah al muritaniyyah",
+      "islamic republic of mauritania"
+    ],
+    "lat": 20,
+    "lng": -12,
+    "area": 1030700,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ms": {
+    "name": "Montserrat",
+    "aliases": [],
+    "lat": 16.75,
+    "lng": -62.2,
+    "area": 102,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "mt": {
+    "name": "Malta",
+    "aliases": [
+      "repubblika ta malta",
+      "republic of malta"
+    ],
+    "lat": 35.83333333,
+    "lng": 14.58333333,
+    "area": 316,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "mu": {
+    "name": "Mauritius",
+    "aliases": [
+      "republic of mauritius",
+      "republique de maurice"
+    ],
+    "lat": -20.28333333,
+    "lng": 57.55,
+    "area": 2040,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "mv": {
+    "name": "Maldives",
+    "aliases": [
+      "dhivehi raajjeyge jumhooriyya",
+      "maldive islands",
+      "republic of the maldives"
+    ],
+    "lat": 3.25,
+    "lng": 73,
+    "area": 300,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "mw": {
+    "name": "Malawi",
+    "aliases": [
+      "republic of malawi"
+    ],
+    "lat": -13.5,
+    "lng": 34,
+    "area": 118484,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "mx": {
+    "name": "Mexico",
+    "aliases": [
+      "estados unidos mexicanos",
+      "mexicanos",
+      "united mexican states"
+    ],
+    "lat": 23,
+    "lng": -102,
+    "area": 1964375,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "my": {
+    "name": "Malaysia",
+    "aliases": [],
+    "lat": 2.5,
+    "lng": 112.5,
+    "area": 330803,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "mz": {
+    "name": "Mozambique",
+    "aliases": [
+      "republic of mozambique",
+      "republica de mocambique"
+    ],
+    "lat": -18.25,
+    "lng": 35,
+    "area": 801590,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "na": {
+    "name": "Namibia",
+    "aliases": [
+      "namibie",
+      "republic of namibia"
+    ],
+    "lat": -22,
+    "lng": 17,
+    "area": 825615,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "nc": {
+    "name": "New Caledonia",
+    "aliases": [],
+    "lat": -21.5,
+    "lng": 165.5,
+    "area": 18575,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "ne": {
+    "name": "Niger",
+    "aliases": [
+      "nijar",
+      "republic of niger"
+    ],
+    "lat": 16,
+    "lng": 8,
+    "area": 1267000,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "nf": {
+    "name": "Norfolk Island",
+    "aliases": [
+      "teratri of norfk ailen",
+      "territory of norfolk island"
+    ],
+    "lat": -29.03333333,
+    "lng": 167.95,
+    "area": 36,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "ng": {
+    "name": "Nigeria",
+    "aliases": [
+      "federal republic of nigeria",
+      "naijiria",
+      "nijeriya"
+    ],
+    "lat": 10,
+    "lng": 8,
+    "area": 923768,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ni": {
+    "name": "Nicaragua",
+    "aliases": [
+      "republic of nicaragua",
+      "republica de nicaragua"
+    ],
+    "lat": 13,
+    "lng": -85,
+    "area": 130373,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "nl": {
+    "name": "Netherlands",
+    "aliases": [
+      "holland",
+      "kingdom of the netherlands",
+      "nederland"
+    ],
+    "lat": 52.5,
+    "lng": 5.75,
+    "area": 41850,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "no": {
+    "name": "Norway",
+    "aliases": [
+      "kingdom of norway",
+      "kongeriket noreg",
+      "kongeriket norge",
+      "noreg",
+      "norge"
+    ],
+    "lat": 62,
+    "lng": 10,
+    "area": 323802,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "np": {
+    "name": "Nepal",
+    "aliases": [
+      "federal democratic republic of nepal",
+      "loktantrik ganatantra nepal"
+    ],
+    "lat": 28,
+    "lng": 84,
+    "area": 147181,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "nr": {
+    "name": "Nauru",
+    "aliases": [
+      "naoero",
+      "pleasant island",
+      "republic of nauru",
+      "ripublik naoero"
+    ],
+    "lat": -0.53333333,
+    "lng": 166.91666666,
+    "area": 21,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "nu": {
+    "name": "Niue",
+    "aliases": [],
+    "lat": -19.03333333,
+    "lng": -169.86666666,
+    "area": 260,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "nz": {
+    "name": "New Zealand",
+    "aliases": [
+      "aotearoa",
+      "nz"
+    ],
+    "lat": -41,
+    "lng": 174,
+    "area": 270467,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "om": {
+    "name": "Oman",
+    "aliases": [
+      "saltanat uman",
+      "sultanate of oman"
+    ],
+    "lat": 21,
+    "lng": 57,
+    "area": 309500,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "pa": {
+    "name": "Panama",
+    "aliases": [
+      "republic of panama",
+      "republica de panama"
+    ],
+    "lat": 9,
+    "lng": -80,
+    "area": 75417,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "pe": {
+    "name": "Peru",
+    "aliases": [
+      "republic of peru",
+      "republica del peru"
+    ],
+    "lat": -10,
+    "lng": -76,
+    "area": 1285216,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "pf": {
+    "name": "French Polynesia",
+    "aliases": [
+      "polynesie francaise",
+      "porinetia farani"
+    ],
+    "lat": -15,
+    "lng": -140,
+    "area": 4167,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "pg": {
+    "name": "Papua New Guinea",
+    "aliases": [
+      "independen stet bilong papua niugini",
+      "independent state of papua new guinea",
+      "png"
+    ],
+    "lat": -6,
+    "lng": 147,
+    "area": 462840,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ph": {
+    "name": "Philippines",
+    "aliases": [
+      "republic of the philippines",
+      "republika ng pilipinas"
+    ],
+    "lat": 13,
+    "lng": 122,
+    "area": 342353,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "pk": {
+    "name": "Pakistan",
+    "aliases": [
+      "islami jumhuriyaeh pakistan",
+      "islamic republic of pakistan"
+    ],
+    "lat": 30,
+    "lng": 70,
+    "area": 881912,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "pl": {
+    "name": "Poland",
+    "aliases": [
+      "republic of poland",
+      "rzeczpospolita polska"
+    ],
+    "lat": 52,
+    "lng": 20,
+    "area": 312679,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "pm": {
+    "name": "Saint Pierre and Miquelon",
+    "aliases": [
+      "collectivite territoriale de saint pierre et miquelon"
+    ],
+    "lat": 46.83333333,
+    "lng": -56.33333333,
+    "area": 242,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "pn": {
+    "name": "Pitcairn Islands",
+    "aliases": [
+      "pitcairn",
+      "pitcairn group of islands",
+      "pitcairn henderson ducie and oeno islands"
+    ],
+    "lat": -25.06666666,
+    "lng": -130.1,
+    "area": 47,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "pr": {
+    "name": "Puerto Rico",
+    "aliases": [
+      "commonwealth of puerto rico",
+      "estado libre asociado de puerto rico"
+    ],
+    "lat": 18.25,
+    "lng": -66.5,
+    "area": 8870,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "ps": {
+    "name": "Palestine",
+    "aliases": [
+      "dawlat filastin",
+      "palestine state of",
+      "state of palestine"
+    ],
+    "lat": 31.9,
+    "lng": 35.2,
+    "area": 6220,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "pt": {
+    "name": "Portugal",
+    "aliases": [
+      "portuguesa",
+      "portuguese republic",
+      "republica portuguesa"
+    ],
+    "lat": 39.5,
+    "lng": -8,
+    "area": 92090,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "pw": {
+    "name": "Palau",
+    "aliases": [
+      "beluu er a belau",
+      "republic of palau"
+    ],
+    "lat": 7.5,
+    "lng": 134.5,
+    "area": 459,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "py": {
+    "name": "Paraguay",
+    "aliases": [
+      "republic of paraguay",
+      "republica del paraguay",
+      "teta paraguai"
+    ],
+    "lat": -23,
+    "lng": -58,
+    "area": 406752,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "qa": {
+    "name": "Qatar",
+    "aliases": [
+      "dawlat qatar",
+      "state of qatar"
+    ],
+    "lat": 25.5,
+    "lng": 51.25,
+    "area": 11586,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "re": {
+    "name": "Réunion",
+    "aliases": [
+      "reunion island"
+    ],
+    "lat": -21.15,
+    "lng": 55.5,
+    "area": 2511,
+    "inAnswerPool": false,
+    "hasShape": false
+  },
+  "ro": {
+    "name": "Romania",
+    "aliases": [
+      "roumania",
+      "rumania"
+    ],
+    "lat": 46,
+    "lng": 25,
+    "area": 238391,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "rs": {
+    "name": "Serbia",
+    "aliases": [
+      "republic of serbia",
+      "republika srbija",
+      "srbija"
+    ],
+    "lat": 44,
+    "lng": 21,
+    "area": 88361,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ru": {
+    "name": "Russia",
+    "aliases": [
+      "russian federation"
+    ],
+    "lat": 60,
+    "lng": 100,
+    "area": 17098242,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "rw": {
+    "name": "Rwanda",
+    "aliases": [
+      "republic of rwanda",
+      "republique du rwanda",
+      "repubulika yu rwanda"
+    ],
+    "lat": -2,
+    "lng": 30,
+    "area": 26338,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "sa": {
+    "name": "Saudi Arabia",
+    "aliases": [
+      "al mamlakah al arabiyyah as su udiyyah",
+      "kingdom of saudi arabia",
+      "ksa",
+      "saudi"
+    ],
+    "lat": 25,
+    "lng": 45,
+    "area": 2149690,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "sb": {
+    "name": "Solomon Islands",
+    "aliases": [],
+    "lat": -8,
+    "lng": 159,
+    "area": 28896,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "sc": {
+    "name": "Seychelles",
+    "aliases": [
+      "repiblik sesel",
+      "republic of seychelles",
+      "republique des seychelles"
+    ],
+    "lat": -4.58333333,
+    "lng": 55.66666666,
+    "area": 452,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "sd": {
+    "name": "Sudan",
+    "aliases": [
+      "jumhuriyat as sudan",
+      "republic of the sudan"
+    ],
+    "lat": 15,
+    "lng": 30,
+    "area": 1886068,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "se": {
+    "name": "Sweden",
+    "aliases": [
+      "kingdom of sweden",
+      "konungariket sverige"
+    ],
+    "lat": 62,
+    "lng": 15,
+    "area": 450295,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "sg": {
+    "name": "Singapore",
+    "aliases": [
+      "republic of singapore",
+      "republik singapura",
+      "singapura"
+    ],
+    "lat": 1.36666666,
+    "lng": 103.8,
+    "area": 710,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "sh": {
+    "name": "Saint Helena, Ascension and Tristan da Cunha",
+    "aliases": [
+      "saint helena"
+    ],
+    "lat": -15.95,
+    "lng": -5.72,
+    "area": 394,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "si": {
+    "name": "Slovenia",
+    "aliases": [
+      "republic of slovenia",
+      "republika slovenija"
+    ],
+    "lat": 46.11666666,
+    "lng": 14.81666666,
+    "area": 20273,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "sj": {
+    "name": "Svalbard and Jan Mayen",
+    "aliases": [
+      "svalbard and jan mayen islands",
+      "svalbard og jan mayen"
+    ],
+    "lat": 78,
+    "lng": 20,
+    "area": -1,
+    "inAnswerPool": false,
+    "hasShape": false
+  },
+  "sk": {
+    "name": "Slovakia",
+    "aliases": [
+      "slovak republic",
+      "slovenska republika"
+    ],
+    "lat": 48.66666666,
+    "lng": 19.5,
+    "area": 49037,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "sl": {
+    "name": "Sierra Leone",
+    "aliases": [
+      "republic of sierra leone"
+    ],
+    "lat": 8.5,
+    "lng": -11.5,
+    "area": 71740,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "sm": {
+    "name": "San Marino",
+    "aliases": [
+      "most serene republic of san marino",
+      "repubblica di san marino",
+      "republic of san marino"
+    ],
+    "lat": 43.76666666,
+    "lng": 12.41666666,
+    "area": 61,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "sn": {
+    "name": "Senegal",
+    "aliases": [
+      "republic of senegal",
+      "republique du senegal"
+    ],
+    "lat": 14,
+    "lng": -14,
+    "area": 196722,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "so": {
+    "name": "Somalia",
+    "aliases": [
+      "as sumal",
+      "federal republic of somalia",
+      "jamhuuriyadda federaalka soomaaliya",
+      "jumhuriyyat as sumal al fideraliyya"
+    ],
+    "lat": 10,
+    "lng": 49,
+    "area": 637657,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "sr": {
+    "name": "Suriname",
+    "aliases": [
+      "republic of suriname",
+      "republiek suriname",
+      "sarnam",
+      "sranangron"
+    ],
+    "lat": 4,
+    "lng": -56,
+    "area": 163820,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ss": {
+    "name": "South Sudan",
+    "aliases": [
+      "republic of south sudan"
+    ],
+    "lat": 7,
+    "lng": 30,
+    "area": 619745,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "st": {
+    "name": "São Tomé and Príncipe",
+    "aliases": [
+      "democratic republic of sao tome and principe",
+      "republica democratica de sao tome e principe",
+      "saint",
+      "sao tome"
+    ],
+    "lat": 1,
+    "lng": 7,
+    "area": 964,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "sv": {
+    "name": "El Salvador",
+    "aliases": [
+      "republic of el salvador",
+      "republica de el salvador"
+    ],
+    "lat": 13.83333333,
+    "lng": -88.91666666,
+    "area": 21041,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "sx": {
+    "name": "Sint Maarten",
+    "aliases": [
+      "sint maarten dutch part"
+    ],
+    "lat": 18.033333,
+    "lng": -63.05,
+    "area": 34,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "sy": {
+    "name": "Syria",
+    "aliases": [
+      "al jumhuriyah al arabiyah as suriyah",
+      "syrian arab republic"
+    ],
+    "lat": 35,
+    "lng": 38,
+    "area": 185180,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "sz": {
+    "name": "Eswatini",
+    "aliases": [
+      "kingdom of eswatini",
+      "ngwane",
+      "swatini",
+      "swaziland",
+      "umbuso weswatini",
+      "weswatini"
+    ],
+    "lat": -26.5,
+    "lng": 31.5,
+    "area": 17364,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "tc": {
+    "name": "Turks and Caicos Islands",
+    "aliases": [],
+    "lat": 21.75,
+    "lng": -71.58333333,
+    "area": 948,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "td": {
+    "name": "Chad",
+    "aliases": [
+      "republic of chad",
+      "republique du tchad",
+      "tchad"
+    ],
+    "lat": 15,
+    "lng": 19,
+    "area": 1284000,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "tf": {
+    "name": "French Southern and Antarctic Lands",
+    "aliases": [
+      "french southern territories",
+      "territory of the french southern and antarctic lands"
+    ],
+    "lat": -49.25,
+    "lng": 69.167,
+    "area": 7747,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "tg": {
+    "name": "Togo",
+    "aliases": [
+      "republique togolaise",
+      "togolese",
+      "togolese republic"
+    ],
+    "lat": 8,
+    "lng": 1.16666666,
+    "area": 56785,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "th": {
+    "name": "Thailand",
+    "aliases": [
+      "kingdom of thailand",
+      "prathet",
+      "ratcha anachak thai",
+      "thai"
+    ],
+    "lat": 15,
+    "lng": 100,
+    "area": 513120,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "tj": {
+    "name": "Tajikistan",
+    "aliases": [
+      "cumhuriyi tocikiston",
+      "republic of tajikistan",
+      "tocikiston"
+    ],
+    "lat": 39,
+    "lng": 71,
+    "area": 143100,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "tk": {
+    "name": "Tokelau",
+    "aliases": [],
+    "lat": -9,
+    "lng": -172,
+    "area": 12,
+    "inAnswerPool": false,
+    "hasShape": false
+  },
+  "tl": {
+    "name": "Timor-Leste",
+    "aliases": [
+      "democratic republic of timor leste",
+      "east timor",
+      "republica democratica de timor leste",
+      "republika demokratika timor leste",
+      "timor",
+      "timor lorosae"
+    ],
+    "lat": -8.83333333,
+    "lng": 125.91666666,
+    "area": 14874,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "tm": {
+    "name": "Turkmenistan",
+    "aliases": [],
+    "lat": 40,
+    "lng": 60,
+    "area": 488100,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "tn": {
+    "name": "Tunisia",
+    "aliases": [
+      "al jumhuriyyah at tunisiyyah",
+      "republic of tunisia",
+      "tunisian republic"
+    ],
+    "lat": 34,
+    "lng": 9,
+    "area": 163610,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "to": {
+    "name": "Tonga",
+    "aliases": [
+      "kingdom of tonga"
+    ],
+    "lat": -20,
+    "lng": -175,
+    "area": 747,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "tr": {
+    "name": "Türkiye",
+    "aliases": [
+      "republic of turkey",
+      "republic of turkiye",
+      "turkey",
+      "turkiye cumhuriyeti"
+    ],
+    "lat": 39,
+    "lng": 35,
+    "area": 783562,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "tt": {
+    "name": "Trinidad and Tobago",
+    "aliases": [
+      "republic of trinidad and tobago",
+      "trinidad"
+    ],
+    "lat": 11,
+    "lng": -61,
+    "area": 5130,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "tv": {
+    "name": "Tuvalu",
+    "aliases": [],
+    "lat": -8,
+    "lng": 178,
+    "area": 26,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "tw": {
+    "name": "Taiwan",
+    "aliases": [
+      "chinese taipei",
+      "republic of china",
+      "republic of china taiwan",
+      "zhonghua minguo"
+    ],
+    "lat": 23.5,
+    "lng": 121,
+    "area": 36193,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "tz": {
+    "name": "Tanzania",
+    "aliases": [
+      "jamhuri ya muungano wa tanzania",
+      "tanzania united republic of",
+      "united republic of tanzania"
+    ],
+    "lat": -6,
+    "lng": 35,
+    "area": 945087,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ua": {
+    "name": "Ukraine",
+    "aliases": [
+      "ukrayina"
+    ],
+    "lat": 49,
+    "lng": 32,
+    "area": 603500,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ug": {
+    "name": "Uganda",
+    "aliases": [
+      "jamhuri ya uganda",
+      "republic of uganda"
+    ],
+    "lat": 1,
+    "lng": 32,
+    "area": 241550,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "um": {
+    "name": "United States Minor Outlying Islands",
+    "aliases": [],
+    "lat": 19.3,
+    "lng": 166.633333,
+    "area": 34.2,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "us": {
+    "name": "United States",
+    "aliases": [
+      "america",
+      "united states of america",
+      "us",
+      "usa"
+    ],
+    "lat": 38,
+    "lng": -97,
+    "area": 9372610,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "uy": {
+    "name": "Uruguay",
+    "aliases": [
+      "oriental republic of uruguay",
+      "republica oriental del uruguay"
+    ],
+    "lat": -33,
+    "lng": -56,
+    "area": 181034,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "uz": {
+    "name": "Uzbekistan",
+    "aliases": [
+      "o zbekiston respublikasi",
+      "republic of uzbekistan"
+    ],
+    "lat": 41,
+    "lng": 64,
+    "area": 447400,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "va": {
+    "name": "Vatican City",
+    "aliases": [
+      "holy see",
+      "holy see vatican city state",
+      "stato della citta del vaticano",
+      "vatican",
+      "vatican city state"
+    ],
+    "lat": 41.9,
+    "lng": 12.45,
+    "area": 0.44,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "vc": {
+    "name": "Saint Vincent and the Grenadines",
+    "aliases": [
+      "saint vincent"
+    ],
+    "lat": 13.25,
+    "lng": -61.2,
+    "area": 389,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ve": {
+    "name": "Venezuela",
+    "aliases": [
+      "bolivarian republic of venezuela",
+      "republica bolivariana de venezuela",
+      "venezuela bolivarian republic of"
+    ],
+    "lat": 8,
+    "lng": -66,
+    "area": 916445,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "vg": {
+    "name": "British Virgin Islands",
+    "aliases": [
+      "virgin islands",
+      "virgin islands british"
+    ],
+    "lat": 18.431383,
+    "lng": -64.62305,
+    "area": 151,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "vi": {
+    "name": "United States Virgin Islands",
+    "aliases": [
+      "virgin islands of the united states",
+      "virgin islands us"
+    ],
+    "lat": 18.35,
+    "lng": -64.933333,
+    "area": 347,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "vn": {
+    "name": "Vietnam",
+    "aliases": [
+      "cong hoa xa hoi chu nghia viet nam",
+      "socialist republic of vietnam",
+      "viet nam"
+    ],
+    "lat": 16.16666666,
+    "lng": 107.83333333,
+    "area": 331212,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "vu": {
+    "name": "Vanuatu",
+    "aliases": [
+      "republic of vanuatu",
+      "republique de vanuatu",
+      "ripablik blong vanuatu"
+    ],
+    "lat": -16,
+    "lng": 167,
+    "area": 12189,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "wf": {
+    "name": "Wallis and Futuna",
+    "aliases": [
+      "territoire des iles wallis et futuna",
+      "territory of the wallis and futuna islands"
+    ],
+    "lat": -13.3,
+    "lng": -176.2,
+    "area": 142,
+    "inAnswerPool": false,
+    "hasShape": true
+  },
+  "ws": {
+    "name": "Samoa",
+    "aliases": [
+      "independent state of samoa",
+      "malo sa oloto tuto atasi o samoa"
+    ],
+    "lat": -13.58333333,
+    "lng": -172.33333333,
+    "area": 2842,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "xk": {
+    "name": "Kosovo",
+    "aliases": [
+      "republic of kosovo"
+    ],
+    "lat": 42.666667,
+    "lng": 21.166667,
+    "area": 10908,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "ye": {
+    "name": "Yemen",
+    "aliases": [
+      "al jumhuriyyah al yamaniyyah",
+      "republic of yemen",
+      "yemeni republic"
+    ],
+    "lat": 15,
+    "lng": 48,
+    "area": 527968,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "yt": {
+    "name": "Mayotte",
+    "aliases": [
+      "departement de mayotte",
+      "department of mayotte"
+    ],
+    "lat": -12.83333333,
+    "lng": 45.16666666,
+    "area": 374,
+    "inAnswerPool": false,
+    "hasShape": false
+  },
+  "za": {
+    "name": "South Africa",
+    "aliases": [
+      "republic of south africa",
+      "rsa",
+      "suid afrika"
+    ],
+    "lat": -29,
+    "lng": 24,
+    "area": 1221037,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "zm": {
+    "name": "Zambia",
+    "aliases": [
+      "republic of zambia"
+    ],
+    "lat": -15,
+    "lng": 30,
+    "area": 752612,
+    "inAnswerPool": true,
+    "hasShape": true
+  },
+  "zw": {
+    "name": "Zimbabwe",
+    "aliases": [
+      "republic of zimbabwe"
+    ],
+    "lat": -20,
+    "lng": 30,
+    "area": 390757,
+    "inAnswerPool": true,
+    "hasShape": true
+  }
+}

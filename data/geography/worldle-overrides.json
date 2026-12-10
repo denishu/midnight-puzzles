@@ -1,0 +1,31 @@
+{
+  "_comment": "Hand-maintained inputs for scripts/worldle/build-data.ts. See data/geography/README.md.",
+  "extraAnswerPool": ["xk", "ps"],
+  "excludeFromAnswerPool": [],
+  "mergeShapes": {
+    "_comment": "Natural Earth ADM0_A3 -> ISO-2 to merge into (UN-recognised borders, matching Travle).",
+    "SOL": "so",
+    "CYN": "cy",
+    "CNM": "cy"
+  },
+  "extraAliases": {
+    "tr": ["turkey"],
+    "cv": ["cabo verde"]
+  },
+  "defaultLinkKm": 500,
+  "linkKm": {
+    "_comment": "Per-country override of how far (km, bounding-box gap) an outlying part may be from the kept shape and still be drawn.",
+    "no": 300,
+    "cl": 300,
+    "cr": 300,
+    "nz": 300,
+    "fj": 150,
+    "sc": 150,
+    "to": 150
+  },
+  "strokePx": {
+    "_comment": "Outline width in px (512 frame) to thicken specks so small island nations stay visible.",
+    "fm": 7, "mh": 7, "mv": 6, "tv": 7, "ki": 7,
+    "sc": 5, "pw": 5, "to": 5, "fj": 3
+  }
+}
