@@ -16,7 +16,7 @@
  *     that user in that server shows non-zero current + best numbers.
  *
  * Usage:
- *   npx ts-node scripts/seed-streaks.ts [--game <semantle|travle|duotrigordle>]
+ *   npx ts-node scripts/seed-streaks.ts [--game <semantle|travle|duotrigordle|betweenle|worldle>]
  *                                       [--db <path-to-sqlite-db>]
  *                                       [--user <discordUserId>]
  *                                       [--clear]
@@ -46,12 +46,13 @@ interface Args {
   clear: boolean;
 }
 
-const ALLOWED_GAMES = new Set(['semantle', 'travle', 'duotrigordle', 'betweenle']);
+const ALLOWED_GAMES = new Set(['semantle', 'travle', 'duotrigordle', 'betweenle', 'worldle']);
 const DEFAULT_DB: Record<string, string> = {
   semantle: 'semantle-bot.db',
   travle: 'travle-bot.db',
   duotrigordle: 'duotrigordle-bot.db',
   betweenle: 'betweenle-bot.db',
+  worldle: 'worldle-bot.db',
 };
 
 function parseArgs(argv: string[]): Args {

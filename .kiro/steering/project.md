@@ -23,10 +23,16 @@ vectors, etc.).
   arrow from guess toward target (no pole-crossing), and a proximity % (0% at
   ~20,000 km antipode, 100% correct). Share grid: 5 squares, 🟩 = 20%, 🟨 = 10%,
   ⬛ remainder (72% → 🟩🟩🟩🟨⬛). Bonus rounds (capital/flag/neighbours) out of
-  scope for v1. No public API. Planned data: mledoze/countries (names, aliases,
-  lat/lng; ODbL) + Natural Earth 1:10m Admin-0 map units (silhouettes; public
-  domain), pre-rendered to PNG for the bot (Discord can't display SVG). Should share
-  a single ISO-keyed `countries.json` with Travle.
+  scope for v1. No public API.
+  **Status: code complete, not launched** (no Discord app yet; see "Launching
+  Worldle" in `DEPLOYMENT.md`). Code in `games/worldle/`, `bot/worldle-bot.ts`,
+  `web/worldle/` (port 3005). Data: `data/geography/countries.json` (250 ISO-keyed
+  entries; answer pool = 194 independent countries + Kosovo + Palestine) and
+  `data/geography/shapes/<iso>.svg|png`, built by `npm run build:worldle-data` from
+  mledoze/countries (ODbL) + Natural Earth 1:10m (public domain). Kept separate
+  from Travle's hand-edited adjacency list on purpose. Shape files are named by ISO
+  code, so never serve them statically (answer leak). Daily answer = seeded shuffle,
+  no repeats per cycle; changing the answer pool reshuffles future days.
 
 ## Where things live
 - Roadmap / open work: `IMPROVEMENTS.md` (prioritized P0/P1/P2).

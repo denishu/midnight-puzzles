@@ -145,6 +145,10 @@ a { color: inherit; text-decoration: none; }
 }
 .section-header p { font-size: 20px; color: var(--muted); }
 
+/* Let the `hidden` attribute win over the display rules below (used to stage
+   a game's cards before launch). */
+[hidden] { display: none !important; }
+
 .bots-list { display: flex; flex-direction: column; gap: 128px; }
 
 .bot-card {
