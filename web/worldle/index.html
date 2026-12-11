@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- TODO: set to the Worldle Discord application's client ID once it exists.
+     While empty, the page runs in anonymous (non-Discord) mode. -->
+<meta name="discord-client-id" content="">
+<title>Worldle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="shared/tokens.css">
+<style>
+:root {
+  /* Worldle: ocean blue accent (embed colour #2563EB), brightened for the dark bg. */
+  --ocean: hsl(217, 91%, 65%);
+  --land: hsl(40, 30%, 92%);
+  --game-accent: var(--ocean);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: var(--font-body); background: var(--bg); color: var(--fg);
+  height: 100vh; display: flex; flex-direction: column; overflow: hidden;
+  align-items: center; -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  width: 100%; max-width: 520px; height: 100vh;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--bg); box-shadow: 0 0 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Header */
+#header {
+  padding: 18px 24px 12px; text-align: center; position: relative;
+  background: linear-gradient(180deg, var(--bg-elev) 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+#header h1 {
+  font-family: var(--font-display); font-size: 22px; font-weight: 700;
+  letter-spacing: 0.02em; color: var(--game-accent);
+}
+#sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+#info-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 1.5px solid currentColor; color: var(--muted);
+  font-size: 14px; font-weight: 400; font-family: var(--font-body);
+  cursor: pointer; opacity: 0.6; vertical-align: middle; margin-left: 6px;
+  transition: opacity var(--t-fast), color var(--t-fast);
+}
+#info-btn:hover { opacity: 1; color: var(--game-accent); }
+#units-btn {
+  position: absolute; right: 16px; top: 18px;
+  padding: 4px 10px; border-radius: var(--radius-pill);
+  border: 1px solid var(--border); background: var(--card); color: var(--muted);
+  font-family: var(--font-body); font-weight: 700; font-size: 12px; cursor: pointer;
+}
+#units-btn:hover { color: var(--game-accent); border-color: var(--game-accent); }
+
+/* Silhouette: the SVG is black; invert it to a light shape on the dark page. */
+#shape-wrap {
+  flex-shrink: 1; min-height: 120px; display: flex; align-items: center; justify-content: center;
+  padding: var(--space-3) 24px;
+}
+#shape {
+  width: min(260px, 100%); max-height: 30vh; aspect-ratio: 1; object-fit: contain;
+  filter: invert(0.93); opacity: 0; transition: opacity var(--t-med);
+}
+#shape.loaded { opacity: 1; }
+
+/* Guess list */
+#guesses { flex: 1; overflow-y: auto; padding: 4px 24px; }
+.guess-row {
+  display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: var(--space-3);
+  padding: var(--space-2) var(--space-4); margin-bottom: var(--space-2);
+  border-radius: var(--radius-md); background: var(--card); border: 1px solid var(--card-border);
+  font-variant-numeric: tabular-nums;
+}
+.guess-row.correct { background: hsla(145, 63%, 45%, 0.18); border-color: var(--tile-correct); }
+.guess-row .name { font-weight: 700; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+img.flag { width: 1.1em; height: 1.1em; margin-right: 4px; vertical-align: -0.18em; }
+.flag-text { font-size: 0.75em; margin-right: 2px; vertical-align: 0.1em; opacity: 0.85; }
+.guess-row .dist { color: var(--muted); font-size: 14px; text-align: right; min-width: 72px; }
+.guess-row .arrow {
+  display: inline-block; width: 22px; text-align: center;
+  color: var(--game-accent); font-size: 18px; font-weight: 900;
+}
+.guess-row .prox { font-weight: 800; font-size: 14px; min-width: 40px; text-align: right; }
+.guess-row.correct .prox, .guess-row.correct .arrow { color: var(--tile-correct); }
+.guess-row.empty { border-style: dashed; background: transparent; min-height: 38px; }
+
+/* Entry + suggestions */
+#entry { padding: var(--space-3) 24px 18px; flex-shrink: 0; border-top: 1px solid var(--border); position: relative; }
+#row-input { display: flex; gap: var(--space-2); }
+#guess-input {
+  flex: 1; font-size: 16px; padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md); border: 1px solid var(--border);
+  background: hsla(250, 40%, 14%, 0.6); color: var(--fg); font-family: var(--font-body);
+  outline: none; transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+#guess-input::placeholder { color: var(--faint); }
+#guess-input:focus { border-color: var(--game-accent); box-shadow: 0 0 0 3px hsla(217, 91%, 65%, 0.2); }
+#submit-btn {
+  padding: 12px 20px; border-radius: var(--radius-md); border: none;
+  background: var(--game-accent); color: #fff; font-family: var(--font-body);
+  font-weight: 700; font-size: 14px; cursor: pointer;
+  transition: filter var(--t-fast), transform var(--t-fast);
+}
+#submit-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+#submit-btn:disabled { opacity: 0.4; cursor: default; transform: none; }
+#suggestions {
+  position: absolute; bottom: calc(100% - 8px); left: 24px; right: 24px;
+  max-height: 240px; overflow-y: auto; display: none; z-index: 10;
+  background: var(--bg-elev); border: 1px solid var(--card-border);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-md);
+}
+#suggestions.active { display: block; }
+.suggestion { padding: 9px 14px; cursor: pointer; font-size: 14px; border-bottom: 1px solid var(--border); }
+.suggestion:last-child { border-bottom: none; }
+.suggestion:hover, .suggestion.selected { background: hsla(217, 91%, 65%, 0.15); color: var(--game-accent); }
+#status { text-align: center; min-height: 20px; margin-top: var(--space-2); font-size: 14px; color: hsl(0, 70%, 68%); }
+#counter { text-align: center; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* Game-over overlay */
+#game-over {
+  position: fixed; inset: 0; display: none; z-index: 20;
+  flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3);
+  padding: 24px; background: rgba(0,0,0,.75); backdrop-filter: blur(6px); text-align: center;
+}
+#game-over.active { display: flex; }
+#game-over h2 { font-family: var(--font-display); font-size: 28px; }
+#game-over.win h2 { color: var(--tile-correct); }
+#game-over.loss h2 { color: var(--land); }
+#game-over p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+#game-over p b { color: var(--fg); }
+#go-share { white-space: pre; font-size: 18px; line-height: 1.35; color: var(--fg); }
+#go-close {
+  margin-top: var(--space-2); padding: var(--space-3) var(--space-5); border: none;
+  border-radius: var(--radius-md); background: var(--game-accent); color: #fff;
+  font-family: var(--font-body); font-weight: 700; cursor: pointer;
+}
+</style>
+</head>
+<body>
+  <div id="app">
+    <div id="header">
+      <h1>🌍 Worldle <span id="info-btn" title="How to play">i</span></h1>
+      <div id="sub">Guess the country from its shape</div>
+      <button id="units-btn" title="Switch distance units">km</button>
+    </div>
+
+    <div id="shape-wrap"><img id="shape" alt="Mystery country silhouette" /></div>
+
+    <div id="guesses"></div>
+
+    <div id="entry">
+      <div id="suggestions"></div>
+      <div id="row-input">
+        <input id="guess-input" type="text" maxlength="100" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Country, territory..." />
+        <button id="submit-btn">Guess</button>
+      </div>
+      <div id="status"></div>
+      <div id="counter"></div>
+    </div>
+  </div>
+
+  <div id="game-over">
+    <h2 id="go-title"></h2>
+    <p id="go-msg"></p>
+    <div id="go-share"></div>
+    <button id="go-close">Close</button>
+  </div>
+
+  <div id="info-popup" class="mp-infopopup">
+    <div class="mp-infocard">
+      <h2>How to Play</h2>
+      <p>Guess the mystery <b>country</b> from its silhouette in <b>6 tries</b>.</p>
+      <p>After each wrong guess you see the <b>distance</b> between the two countries' centres, an <b>arrow</b> pointing toward the answer, and a <b>proximity</b> score: 100% is correct, 0% is the other side of the world.</p>
+      <p>Start typing for suggestions. Press <b>Enter</b> or <b>Tab</b> to pick the highlighted one.</p>
+      <button id="info-close" class="mp-gotit">Got it</button>
+    </div>
+  </div>
+
+  <script type="module" src="app-game.js?v=1"></script>
+</body>
+</html>

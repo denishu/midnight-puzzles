@@ -24,3 +24,6 @@
 - Country names, aliases and coordinates: [mledoze/countries](https://github.com/mledoze/countries),
   licensed under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
 - Shapes: Made with [Natural Earth](https://www.naturalearthdata.com/) (public domain).
+- Flags in the Activity (`web/worldle/flags/`): [Twemoji](https://github.com/jdecked/twemoji),
+  graphics licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  Re-download with `npm run fetch:worldle-flags`.

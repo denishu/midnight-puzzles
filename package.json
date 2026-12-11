@@ -21,6 +21,7 @@
     "dev:betweenle-web": "ts-node web/betweenle/server.ts",
     "start:worldle": "node dist/bot/worldle-bot.js",
     "dev:worldle": "ts-node bot/worldle-bot.ts",
+    "dev:worldle-web": "ts-node web/worldle/server.ts",
     "test-bot": "echo 'Use npm run dev:semantle instead'",
     "test-semantle": "echo 'Use npm run dev:semantle instead'",
     "setup-semantic-data": "powershell -ExecutionPolicy Bypass -File scripts/setup-semantic-data.ps1",
@@ -37,7 +38,8 @@
     "migrate": "node dist/core/storage/migrations/migrate.js",
     "migrate:dev": "ts-node core/storage/migrations/migrate.ts",
     "seed:streaks": "ts-node scripts/seed-streaks.ts",
-    "build:worldle-data": "ts-node scripts/worldle/build-data.ts"
+    "build:worldle-data": "ts-node scripts/worldle/build-data.ts",
+    "fetch:worldle-flags": "ts-node scripts/worldle/fetch-flags.ts"
   },
   "keywords": [
     "discord",
