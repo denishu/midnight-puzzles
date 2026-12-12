@@ -1,8 +1,9 @@
 # Improvements
 
 A running list of ways to improve the project. Grounded in the current codebase
-(3 Discord bots + 3 web Activities over a shared `core/` layer, live on Hetzner
-at playmidnightpuzzles.com).
+(a Discord bot + web Activity per game over a shared `core/` layer, live on
+Hetzner at playmidnightpuzzles.com: Semantle, Travle, Duotrigordle and Betweenle
+are live; Worldle is built but not launched).
 
 Priority: P0 = do first, P1 = high value, P2 = polish.
 
