@@ -234,24 +234,87 @@ pm2 restart all
 
 ## Launching Worldle (one-time)
 
-The code is in place. Worldle's landing-page cards are present but `hidden`
-until these steps are done.
+Worldle's landing-page cards are present but `hidden` until the last step.
 
-1. **Discord app:** create a "Worldle" application in the Developer Portal. Enable
-   the bot, then enable Activities (Web platform) and add the URL mapping
+### Done (Discord app + local testing)
+
+- [x] **Discord app** "Worldle" created (client ID `1581733951133974709`).
+- [x] **Bot token** copied from the **Bot** tab (Reset Token). Not the Public Key
+      on General Information: that is a single 64-character string with no dots,
+      and Discord answers 401 Unauthorized.
+- [x] **Invite** with `permissions=51200` (Send Messages + Embed Links + Attach
+      Files). Attach Files is needed for the silhouette image; the other bots use
+      `18432`. Use Slash Commands / Use Embedded Activities aren't needed.
+- [x] **Activities enabled** (Activities → Settings, Web platform) and **Save
+      Changes** clicked. Until it's saved, Discord has no "Launch" entry-point
+      command and there's no launch button.
+- [x] **OAuth2 → Redirects** has `https://127.0.0.1`. Without a redirect, Discord
+      asks the player to authorize the app on every launch.
+- [x] **Client ID in code:** `web/worldle/index.html` meta tag and the hidden
+      "Add to Discord" link in `web/landing/index.html`.
+- [x] **Commands registered** with `npm run deploy:worldle`. Commands live in
+      Discord, not on the server, so this doesn't need re-running there.
+
+### On the Hetzner box
+
+1. **Stop the local bot and tunnel first.** Two bot processes on the same token
+   both answer every command (errors) and both post the daily message.
+2. **Pull and build:**
+   ```bash
+   git pull
+   npm install      # package-lock changed
+   npm run build    # also copies the Discord SDK bundle to web/worldle/dist
+   ```
+   Worldle's data (`countries.json`, shapes, flags) is in git; nothing to scp.
+3. **Secrets:** add `WORLDLE_BOT_TOKEN`, `WORLDLE_CLIENT_ID` and
+   `WORLDLE_CLIENT_SECRET` to the server's `.env` (same values as local).
+4. **nginx:** add to `/etc/nginx/sites-available/midnightpuzzles`, then
+   `nginx -t && systemctl reload nginx`:
+   ```nginx
+   location = /worldle { return 301 /worldle/; }
+   location /worldle/ {
+       proxy_pass http://localhost:3005/;
+       proxy_http_version 1.1;
+       proxy_set_header Upgrade $http_upgrade;
+       proxy_set_header Connection 'upgrade';
+       proxy_set_header Host $host;
+       proxy_cache_bypass $http_upgrade;
+   }
+   ```
+5. **PM2:**
+   ```bash
+   pm2 start dist/bot/worldle-bot.js --name worldle
+   pm2 start dist/web/worldle/server.js --name worldle-web
+   pm2 save
+   ```
+6. **Check:** `curl https://playmidnightpuzzles.com/worldle/health` returns
+   `{"status":"ok",...}`.
+
+### Developer Portal (after the server is up)
+
+7. **URL mapping:** change the `/` target from the `trycloudflare.com` host to
    `playmidnightpuzzles.com/worldle`.
-2. **Secrets:** add `WORLDLE_BOT_TOKEN`, `WORLDLE_CLIENT_ID` and
-   `WORLDLE_CLIENT_SECRET` to `.env` on the server (and locally to test).
-3. **Client ID in code:** put the client ID in the `discord-client-id` meta tag
-   in `web/worldle/index.html` (empty until then, which forces anonymous mode)
-   and in the "Add to Discord" link in `web/landing/index.html` (replace
-   `WORLDLE_CLIENT_ID`).
-4. **Commands:** `npm run deploy:worldle` (once, or whenever commands change).
-5. **nginx:** add the `/worldle` redirect and `location /worldle/` →
-   `http://localhost:3005/` blocks (same shape as the other games), then
-   `nginx -t && systemctl restart nginx`.
-6. **PM2:** after `git pull && npm run build`, start `worldle` and `worldle-web`
-   (commands above), then `pm2 save`.
-7. **Landing page:** add `web/landing/assets/worldle_logo.png`, remove `hidden`
-   from the Worldle bot card and leaderboard card, and change "Four nocturnal
-   friends" to "Five".
+8. **Fully quit Discord** (system tray icon → Quit Discord) and reopen it. Closing
+   the window or Ctrl+R doesn't always reload an app's Activity settings. Browser
+   Discord can keep a failed launch cached; a private window avoids that.
+
+### Going public
+
+9. **Landing page:** add `web/landing/assets/worldle_logo.png`, remove `hidden`
+   from the Worldle bot card and leaderboard card, change "Four nocturnal
+   friends" to "Five", then `git pull` on the server (nginx serves it directly).
+
+---
+
+## Pending deploy: bot guess-overwrite fix (Betweenle, Travle)
+
+The Betweenle and Travle bots used to keep each player's game in memory, so a
+slash-command guess made after an Activity guess saved the stale copy over the
+database and wiped the Activity guess. They now read the database on every
+command. After `git pull && npm run build`, run:
+
+```bash
+pm2 restart betweenle travle
+```
+
+The web servers don't need restarting.

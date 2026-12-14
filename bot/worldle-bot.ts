@@ -45,8 +45,6 @@ export class WorldleBot extends BaseBotApplication {
   private sessionRepo!: GameStateRepository;
   private configRepo!: ConfigRepository;
   private streakRepo!: StreakRepository;
-  // In-memory cache: userId -> WorldleState
-  private cache: Map<string, WorldleState> = new Map();
 
   constructor() {
     super({
@@ -121,9 +119,8 @@ export class WorldleBot extends BaseBotApplication {
       // Update persisted streaks BEFORE the purge, membership-gated via REST.
       await updateStreaks('worldle', this.sessionRepo, this.streakRepo, clientGuildResolver(this.client, this.logger), this.logger);
 
-      // Clean up old DB sessions + in-memory cache.
+      // Clean up old DB sessions.
       await this.sessionRepo.deleteOldSessions(7);
-      this.cache.clear();
 
       const yesterdayAnswer = this.label(this.game.targetForDate(yesterday));
       const todayState = this.game.newState(today);
@@ -189,17 +186,15 @@ export class WorldleBot extends BaseBotApplication {
     this.commandRegistry.register({ name: 'setchannel', description: 'Set this channel for daily puzzle messages (admin only)', handler: this.handleSetChannel.bind(this) });
   }
 
-  /** Load or create today's session for a user. */
+  /**
+   * Load or create today's session for a user. Always reads the database: the
+   * Activity writes to the same session, so an in-memory copy would go stale and
+   * the next save would overwrite the Activity's guesses.
+   */
   private async getSession(userId: string, serverId: string): Promise<WorldleState> {
-    const today = new Date().toISOString().split('T')[0]!;
-    const cached = this.cache.get(userId);
-    if (cached && cached.puzzleDate === today) return cached;
-
     const dbSession = await this.sessionRepo.getActiveSession(userId, 'worldle', new Date());
     if (dbSession && dbSession.gameData && (dbSession.gameData as any).targetIso) {
-      const state = dbSession.gameData as unknown as WorldleState;
-      this.cache.set(userId, state);
-      return state;
+      return dbSession.gameData as unknown as WorldleState;
     }
 
     const state = this.game.newState(new Date());
@@ -208,7 +203,6 @@ export class WorldleBot extends BaseBotApplication {
       puzzleDate: new Date(), maxAttempts: MAX_GUESSES,
       gameData: state as any,
     });
-    this.cache.set(userId, state);
     return state;
   }
 
@@ -313,13 +307,10 @@ export class WorldleBot extends BaseBotApplication {
   private async handleResults(interaction: any): Promise<void> {
     try {
       await interaction.deferReply({ ephemeral: false });
-      let state = this.cache.get(interaction.user.id);
-      if (!state) {
-        const dbSession = await this.sessionRepo.getActiveSession(interaction.user.id, 'worldle', new Date());
-        if (dbSession && dbSession.gameData && (dbSession.gameData as any).targetIso) {
-          state = dbSession.gameData as unknown as WorldleState;
-          this.cache.set(interaction.user.id, state);
-        }
+      let state: WorldleState | undefined;
+      const dbSession = await this.sessionRepo.getActiveSession(interaction.user.id, 'worldle', new Date());
+      if (dbSession && dbSession.gameData && (dbSession.gameData as any).targetIso) {
+        state = dbSession.gameData as unknown as WorldleState;
       }
       if (!state) { await interaction.editReply({ content: "You haven't played today. Use `/play` to start!" }); return; }
       if (!state.isComplete) { await interaction.editReply({ content: 'Finish the puzzle first!' }); return; }

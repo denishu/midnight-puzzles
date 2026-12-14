@@ -27,8 +27,6 @@ export class TravleBot extends BaseBotApplication {
   private sessionRepo!: GameStateRepository;
   private configRepo!: ConfigRepository;
   private streakRepo!: StreakRepository;
-  // In-memory cache: userId -> TravleGameState
-  private cache: Map<string, TravleGameState> = new Map();
 
   constructor() {
     super({
@@ -89,9 +87,8 @@ export class TravleBot extends BaseBotApplication {
       // is still present.
       await updateStreaks('travle', this.sessionRepo, this.streakRepo, clientGuildResolver(this.client, this.logger), this.logger);
 
-      // Clean up old DB sessions and in-memory cache before posting
+      // Clean up old DB sessions before posting
       await this.sessionRepo.deleteOldSessions(7);
-      this.cache.clear();
 
       // Post to all guilds the bot is in
       for (const guild of this.client.guilds.cache.values()) {
@@ -174,18 +171,15 @@ export class TravleBot extends BaseBotApplication {
     this.commandRegistry.register({ name: 'setchannel', description: 'Set this channel for daily puzzle messages (admin only)', handler: this.handleSetChannel.bind(this) });
   }
 
-  /** Load or create today's session for a user */
+  /**
+   * Load or create today's session for a user. Always reads the database: the
+   * Activity writes to the same session, so an in-memory copy would go stale and
+   * the next save would overwrite the Activity's guesses.
+   */
   private async getSession(userId: string, serverId: string): Promise<TravleGameState> {
-    // Check memory cache
-    const cached = this.cache.get(userId);
-    if (cached) return cached;
-
-    // Check DB for today's session
     const dbSession = await this.sessionRepo.getActiveSession(userId, 'travle', new Date());
     if (dbSession && dbSession.gameData && dbSession.gameData.puzzle) {
-      const state = dbSession.gameData as unknown as TravleGameState;
-      this.cache.set(userId, state);
-      return state;
+      return dbSession.gameData as unknown as TravleGameState;
     }
 
     // Create new session
@@ -196,7 +190,6 @@ export class TravleBot extends BaseBotApplication {
       puzzleDate: new Date(), maxAttempts: puzzle.maxGuesses,
       gameData: state as any
     });
-    this.cache.set(userId, state);
     return state;
   }
 
@@ -290,15 +283,11 @@ export class TravleBot extends BaseBotApplication {
   private async handleResults(interaction: any): Promise<void> {
     try {
       await interaction.deferReply({ ephemeral: false });
-      let state = this.cache.get(interaction.user.id);
-
-      // If not in memory, check DB for a session played via Activity or another context
-      if (!state) {
-        const dbSession = await this.sessionRepo.getActiveSession(interaction.user.id, 'travle', new Date());
-        if (dbSession && dbSession.gameData && dbSession.gameData.puzzle) {
-          state = dbSession.gameData as unknown as TravleGameState;
-          this.cache.set(interaction.user.id, state);
-        }
+      // Read the DB (the game may have been played in the Activity).
+      let state: TravleGameState | undefined;
+      const dbSession = await this.sessionRepo.getActiveSession(interaction.user.id, 'travle', new Date());
+      if (dbSession && dbSession.gameData && dbSession.gameData.puzzle) {
+        state = dbSession.gameData as unknown as TravleGameState;
       }
 
       if (!state) { await interaction.editReply({ content: 'You haven\'t played today. Use `/play` to start!' }); return; }

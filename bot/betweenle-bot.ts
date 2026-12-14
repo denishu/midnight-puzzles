@@ -25,8 +25,6 @@ export class BetweenleBot extends BaseBotApplication {
   private sessionRepo!: GameStateRepository;
   private configRepo!: ConfigRepository;
   private streakRepo!: StreakRepository;
-  // In-memory cache: userId -> BetweenleState
-  private cache: Map<string, BetweenleState> = new Map();
 
   constructor() {
     super({
@@ -82,9 +80,8 @@ export class BetweenleBot extends BaseBotApplication {
       // Update persisted streaks BEFORE the purge, membership-gated via REST.
       await updateStreaks('betweenle', this.sessionRepo, this.streakRepo, clientGuildResolver(this.client, this.logger), this.logger);
 
-      // Clean up old DB sessions + in-memory cache.
+      // Clean up old DB sessions.
       await this.sessionRepo.deleteOldSessions(7);
-      this.cache.clear();
 
       for (const guild of this.client.guilds.cache.values()) {
         try {
@@ -143,16 +140,15 @@ export class BetweenleBot extends BaseBotApplication {
     this.commandRegistry.register({ name: 'setchannel', description: 'Set this channel for daily puzzle messages (admin only)', handler: this.handleSetChannel.bind(this) });
   }
 
-  /** Load or create today's session for a user. */
+  /**
+   * Load or create today's session for a user. Always reads the database: the
+   * Activity writes to the same session, so an in-memory copy would go stale and
+   * the next save would overwrite the Activity's guesses.
+   */
   private async getSession(userId: string, serverId: string): Promise<BetweenleState> {
-    const cached = this.cache.get(userId);
-    if (cached) return cached;
-
     const dbSession = await this.sessionRepo.getActiveSession(userId, 'betweenle', new Date());
     if (dbSession && dbSession.gameData && (dbSession.gameData as any).secret) {
-      const state = dbSession.gameData as unknown as BetweenleState;
-      this.cache.set(userId, state);
-      return state;
+      return dbSession.gameData as unknown as BetweenleState;
     }
 
     const state = this.game.newState(new Date());
@@ -161,7 +157,6 @@ export class BetweenleBot extends BaseBotApplication {
       puzzleDate: new Date(), maxAttempts: MAX_GUESSES,
       gameData: state as any,
     });
-    this.cache.set(userId, state);
     return state;
   }
 
@@ -258,13 +253,10 @@ export class BetweenleBot extends BaseBotApplication {
   private async handleResults(interaction: any): Promise<void> {
     try {
       await interaction.deferReply({ ephemeral: false });
-      let state = this.cache.get(interaction.user.id);
-      if (!state) {
-        const dbSession = await this.sessionRepo.getActiveSession(interaction.user.id, 'betweenle', new Date());
-        if (dbSession && dbSession.gameData && (dbSession.gameData as any).secret) {
-          state = dbSession.gameData as unknown as BetweenleState;
-          this.cache.set(interaction.user.id, state);
-        }
+      let state: BetweenleState | undefined;
+      const dbSession = await this.sessionRepo.getActiveSession(interaction.user.id, 'betweenle', new Date());
+      if (dbSession && dbSession.gameData && (dbSession.gameData as any).secret) {
+        state = dbSession.gameData as unknown as BetweenleState;
       }
       if (!state) { await interaction.editReply({ content: "You haven't played today. Use `/play` to start!" }); return; }
       if (!state.isComplete) { await interaction.editReply({ content: 'Finish the puzzle first!' }); return; }
