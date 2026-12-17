@@ -234,7 +234,8 @@ pm2 restart all
 
 ## Launching Worldle (one-time)
 
-Worldle's landing-page cards are present but `hidden` until the last step.
+**Status: done (December 2026).** Kept as a record and as a template for the
+next game; the Discord gotchas below apply to any new app.
 
 ### Done (Discord app + local testing)
 
@@ -255,7 +256,7 @@ Worldle's landing-page cards are present but `hidden` until the last step.
 - [x] **Commands registered** with `npm run deploy:worldle`. Commands live in
       Discord, not on the server, so this doesn't need re-running there.
 
-### On the Hetzner box
+### On the Hetzner box (done)
 
 1. **Stop the local bot and tunnel first.** Two bot processes on the same token
    both answer every command (errors) and both post the daily message.
@@ -290,7 +291,7 @@ Worldle's landing-page cards are present but `hidden` until the last step.
 6. **Check:** `curl https://playmidnightpuzzles.com/worldle/health` returns
    `{"status":"ok",...}`.
 
-### Developer Portal (after the server is up)
+### Developer Portal (done)
 
 7. **URL mapping:** change the `/` target from the `trycloudflare.com` host to
    `playmidnightpuzzles.com/worldle`.
@@ -298,23 +299,21 @@ Worldle's landing-page cards are present but `hidden` until the last step.
    the window or Ctrl+R doesn't always reload an app's Activity settings. Browser
    Discord can keep a failed launch cached; a private window avoids that.
 
-### Going public
+### Going public (done)
 
-9. **Landing page:** add `web/landing/assets/worldle_logo.png`, remove `hidden`
-   from the Worldle bot card and leaderboard card, change "Four nocturnal
-   friends" to "Five", then `git pull` on the server (nginx serves it directly).
+9. **Landing page:** logo at `web/landing/assets/worldle_logo.png`, cards
+   un-hidden, "Five nocturnal friends". To stage a future game's cards, add
+   `hidden` to its bot card and leaderboard card; the leaderboard script skips
+   hidden cards. Use a logo with margin around the art, because the leaderboard
+   and avatar crops are round.
+10. **Bot profile:** avatar and banner (680×240 or larger at 17:6; keep the
+    bottom-left clear for the avatar) set in the Developer Portal.
 
 ---
 
-## Pending deploy: bot guess-overwrite fix (Betweenle, Travle)
+## Bot guess-overwrite fix (Betweenle, Travle, Worldle) — deployed
 
-The Betweenle and Travle bots used to keep each player's game in memory, so a
-slash-command guess made after an Activity guess saved the stale copy over the
-database and wiped the Activity guess. They now read the database on every
-command. After `git pull && npm run build`, run:
-
-```bash
-pm2 restart betweenle travle
-```
-
-The web servers don't need restarting.
+The bots used to keep each player's game in memory, so a slash-command guess
+made after an Activity guess saved the stale copy over the database and wiped
+the Activity guess. They now read the database on every command. Deployed with
+`pm2 restart betweenle travle` (Worldle shipped with the fix).

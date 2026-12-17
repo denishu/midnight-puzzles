@@ -2,8 +2,8 @@
 
 Discord bots + web Activities (one of each per game) over a shared `core/` layer.
 Live on Hetzner at playmidnightpuzzles.com.
-Live games: Semantle, Travle, Duotrigordle, Betweenle.
-Built, not launched: Worldle (see below).
+Live games: Semantle, Travle, Duotrigordle, Betweenle, Worldle.
+Newest: Worldle, launched December 2026 (see below).
 Stack: TypeScript, Express, SQLite (dev) / PostgreSQL (prod), Jest.
 
 ## Background
@@ -26,8 +26,9 @@ vectors, country shapes, etc.).
   proximity % (0% at 20,000 km). Share grid: 5 squares, 🟩 = 20%, 🟨 = 10%, ⬛
   remainder (72% → 🟩🟩🟩🟨⬛). Bonus rounds (capital/flag/neighbours) out of scope.
   Port 3005.
-  - **Status: code complete, not launched.** No Discord app yet; remaining steps are
-    in "Launching Worldle" in `DEPLOYMENT.md`. Landing-page cards exist but are `hidden`.
+  - **Status: live** (client ID `1581733951133974709`, PM2 `worldle` + `worldle-web`).
+    Setup notes and Discord gotchas are in "Launching Worldle" in `DEPLOYMENT.md`.
+    Invite permissions are `51200` (Attach Files is needed for the silhouette).
   - Code: `games/worldle/`, `bot/worldle-bot.ts`, `web/worldle/`.
   - Data: `data/geography/countries.json` (250 ISO-keyed entries; answer pool = 194
     independent countries + Kosovo + Palestine) and `data/geography/shapes/<iso>.svg|png`,
@@ -60,5 +61,5 @@ The original P0s (server-side identity, rate limiting, config fail-fast) and the
 - P2 #11: Semantle's answer list has ~16.5% plural-looking words to prune.
 - `ConfigRepository.updateStreak` uses `UPDATE`, not an upsert, so a server that never
   ran `/setchannel` doesn't accumulate streaks.
-- `tests/games/duotrigordle/DuotrigordleGame.test.ts` expects 3248 answers, but the list
-  now has 3247 after a word was removed.
+- Bots read each player's game from the DB on every command (no in-memory cache),
+  because the Activity writes to the same session. Don't reintroduce a per-user cache.

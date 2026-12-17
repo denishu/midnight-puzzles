@@ -1,3 +1,5 @@
+import * as fs from 'fs';
+import * as path from 'path';
 import { WordValidator } from '../../../games/duotrigordle/WordValidator';
 import {
   GridManager,
@@ -75,10 +77,19 @@ describe('WordValidator', () => {
   it('loads real word lists from disk', () => {
     const v = new WordValidator();
     v.loadWordLists();
-    expect(v.answerCount).toBe(3248);
-    expect(v.guessCount).toBeGreaterThan(3248);
+    // Count the file directly rather than hardcoding a number, so pruning the
+    // answer list doesn't break this test.
+    const fileWords = new Set(
+      fs.readFileSync(path.join(process.cwd(), 'data/dictionaries/wordle-answers.txt'), 'utf-8')
+        .split('\n').map(w => w.trim().toLowerCase()).filter(w => w.length === 5),
+    );
+    expect(v.answerCount).toBe(fileWords.size);
+    // Enough answers for 32 distinct boards a day, with plenty of variety.
+    expect(v.answerCount).toBeGreaterThan(2000);
+    expect(v.guessCount).toBeGreaterThan(v.answerCount);
+    // Every answer must be guessable, or a board could become unsolvable.
+    for (const w of fileWords) expect(v.isValidGuess(w)).toBe(true);
     expect(v.isValidAnswer('crane')).toBe(true);
-    expect(v.isValidGuess('crane')).toBe(true);
   });
 });
 

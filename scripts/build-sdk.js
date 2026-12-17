@@ -1,5 +1,4 @@
-// Builds the browser-ready Discord SDK bundle and replicates it to all three
-// games. Run directly (`node scripts/build-sdk.js`) or via `npm run build:sdk`
+// Builds the browser-ready Discord SDK bundle and replicates it to every game. Run directly (`node scripts/build-sdk.js`) or via `npm run build:sdk`
 // (which is folded into `npm run build`, so the bundle can never go stale
 // relative to the wrapper source — the failure mode that broke a deploy where
 // `getSessionToken` was added to the wrapper but the shipped bundle was old).
@@ -8,8 +7,8 @@
 //   1. Vite bundles web/travle/discord-sdk.js (which has a bare
 //      `@discord/embedded-app-sdk` import a browser can't resolve) into a
 //      self-contained ES module at web/travle/dist/discord-sdk.js.
-//   2. That bundle is copied verbatim to web/semantle/dist and
-//      web/duotrigordle/dist so all three games serve an identical, current SDK.
+//   2. That bundle is copied verbatim to each game in COPY_TARGETS so every
+//      game serves an identical, current SDK.
 import { build } from 'vite';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -56,4 +55,4 @@ for (const game of COPY_TARGETS) {
   console.log(`Copied -> web/${game}/dist/discord-sdk.js`);
 }
 
-console.log('SDK bundle built and replicated to all three games.');
+console.log(`SDK bundle built and replicated to travle + ${COPY_TARGETS.join(', ')}.`);

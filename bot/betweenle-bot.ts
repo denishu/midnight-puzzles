@@ -177,7 +177,6 @@ export class BetweenleBot extends BaseBotApplication {
     if (state.guesses.length === 0) return 'No guesses yet. Bounds: `aaaaa` … `zzzzz`';
     const lines = state.guesses.map(g => {
       if (g.direction === 'correct') return `✅ **${g.word}** — correct!`;
-      const arrow = g.direction === 'before' ? '⬅️ after' : '➡️ before';
       // 'before' means guess is before secret -> secret is AFTER the guess.
       const dir = g.direction === 'before' ? 'secret is AFTER' : 'secret is BEFORE';
       return `\`${g.word}\` — ${dir} (${g.distance}% away)`;
