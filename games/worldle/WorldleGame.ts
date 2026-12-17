@@ -200,6 +200,23 @@ export function guessArrow(g: WorldleGuess): string {
  */
 export function shareText(state: WorldleState, puzzleNo: number): string {
   const score = state.isWin ? `${state.guesses.length}/${MAX_GUESSES}` : `X/${MAX_GUESSES}`;
-  const rows = state.guesses.map(g => proximitySquares(g.proximity) + guessArrow(g));
-  return [`Worldle #${puzzleNo} ${score}`, ...rows].join('\n');
+  return [`Worldle #${puzzleNo} ${score}`, shareGrid(state)].join('\n');
+}
+
+/** Just the grid rows of the share text, one per guess (no header line). */
+export function shareGrid(state: WorldleState): string {
+  return state.guesses.map(g => proximitySquares(g.proximity) + guessArrow(g)).join('\n');
+}
+
+/**
+ * Body of a completion post in Discord, e.g.
+ *   **denis** — 4 guesses
+ *   🟩🟩⬛⬛⬛↘️
+ *   ...
+ * A loss shows "❌ DNF" instead of the guess count. Never names the country.
+ */
+export function resultMessage(username: string, state: WorldleState): string {
+  const n = state.guesses.length;
+  const summary = state.isWin ? `${n} guess${n === 1 ? '' : 'es'}` : '❌ DNF';
+  return `**${username}** — ${summary}\n${shareGrid(state)}`;
 }

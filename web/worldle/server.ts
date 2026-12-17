@@ -5,7 +5,7 @@ import { BaseGameServer, GameServerConfig } from '../../core/web/BaseGameServer'
 import { resolveUserId } from '../../core/auth/ActivityAuth';
 import { Logger } from '../../core/utils/Logger';
 import { puzzleNumber } from '../../core/utils/puzzleNumber';
-import { WorldleCountries, WorldleGame, WorldleState, MAX_GUESSES, guessesRemaining, shareText } from '../../games/worldle';
+import { WorldleCountries, WorldleGame, WorldleState, MAX_GUESSES, guessesRemaining, shareText, shareGrid } from '../../games/worldle';
 
 config();
 const log = new Logger('worldle-web');
@@ -62,6 +62,8 @@ function view(state: WorldleState) {
     isWin: state.isWin,
     target: target ? { iso: target.iso, name: target.name } : undefined,
     share: over ? shareText(state, puzzleNumber(new Date(state.puzzleDate + 'T12:00:00Z'))) : undefined,
+    // Grid rows only, for the Discord completion post (no "Worldle #N" header).
+    grid: over ? shareGrid(state) : undefined,
   };
 }
 

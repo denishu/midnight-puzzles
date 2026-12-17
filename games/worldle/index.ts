@@ -7,6 +7,8 @@ export {
   guessesRemaining,
   guessArrow,
   shareText,
+  shareGrid,
+  resultMessage,
 } from './WorldleGame';
 export type { WorldleState, WorldleGuess, GuessOutcome } from './WorldleGame';
 export {

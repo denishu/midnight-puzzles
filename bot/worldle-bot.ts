@@ -14,7 +14,7 @@ import {
   MAX_GUESSES,
   guessesRemaining,
   guessArrow,
-  shareText,
+  resultMessage,
   proximitySquares,
   flagEmoji,
 } from '../games/worldle';
@@ -152,7 +152,7 @@ export class WorldleBot extends BaseBotApplication {
           }
 
           // --- Today's new puzzle ---
-          const newEmbed = EmbedBuilder.createGameEmbed('worldle', `🌍 New Worldle Puzzle! #${puzzleNumber(today)}`);
+          const newEmbed = EmbedBuilder.createGameEmbed('worldle', '🌍 New Worldle Puzzle!');
           newEmbed.setDescription(
             'Which country is this? You have 6 guesses.\n\n' +
             'Use `/guess` or launch the Activity to play!'
@@ -294,8 +294,8 @@ export class WorldleBot extends BaseBotApplication {
 
       // Auto-post spoiler-free public results on win.
       if (state.isWin) {
-        const rEmbed = EmbedBuilder.createGameEmbed('worldle', `🌍 Worldle #${puzzleNumber(new Date())} Results`);
-        rEmbed.setDescription(`**${interaction.user.username}** found today's country!\n\n${shareText(state, puzzleNumber(new Date()))}`);
+        const rEmbed = EmbedBuilder.createGameEmbed('worldle', '🌍 Worldle Results');
+        rEmbed.setDescription(resultMessage(interaction.user.username, state));
         await interaction.followUp({ embeds: [rEmbed], ephemeral: false });
       }
     } catch (error) {
@@ -315,9 +315,8 @@ export class WorldleBot extends BaseBotApplication {
       if (!state) { await interaction.editReply({ content: "You haven't played today. Use `/play` to start!" }); return; }
       if (!state.isComplete) { await interaction.editReply({ content: 'Finish the puzzle first!' }); return; }
 
-      const puzzleNo = puzzleNumber(new Date());
-      const embed = EmbedBuilder.createGameEmbed('worldle', `🌍 Worldle #${puzzleNo} Results`);
-      embed.setDescription(`**${interaction.user.username}**\n\n${shareText(state, puzzleNo)}`);
+      const embed = EmbedBuilder.createGameEmbed('worldle', '🌍 Worldle Results');
+      embed.setDescription(resultMessage(interaction.user.username, state));
       await interaction.editReply({ embeds: [embed] });
     } catch (error) {
       this.logger.error('Error in /results:', error);

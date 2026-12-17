@@ -226,7 +226,10 @@ async function submitGuess() {
   // completion that just happened (never on reload).
   if (data.isComplete && (discordChannelId || discordGuildId)) {
     const u = getDiscordUser();
-    const message = '🌍 **' + (u ? u.username : 'Someone') + '**\n' + (data.share || '');
+    // Same format as the bot's resultMessage(): "**name** — 4 guesses" + grid.
+    const n = data.guessesUsed;
+    const summary = data.isWin ? n + (n === 1 ? ' guess' : ' guesses') : '❌ DNF';
+    const message = '**' + (u ? u.username : 'Someone') + '** — ' + summary + '\n' + (data.grid || '');
     fetch('/game/complete', {
       method: 'POST', headers: authHeaders(),
       body: JSON.stringify({ channelId: discordChannelId, serverId: discordGuildId, message }),
