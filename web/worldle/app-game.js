@@ -226,10 +226,13 @@ async function submitGuess() {
   // completion that just happened (never on reload).
   if (data.isComplete && (discordChannelId || discordGuildId)) {
     const u = getDiscordUser();
-    // Same format as the bot's resultMessage(): "**name** — 4 guesses" + grid.
-    const n = data.guessesUsed;
-    const summary = data.isWin ? n + (n === 1 ? ' guess' : ' guesses') : '❌ DNF';
-    const message = '**' + (u ? u.username : 'Someone') + '** — ' + summary + '\n' + (data.grid || '');
+    // Same format as the bot's resultMessage() in games/worldle/WorldleGame.ts.
+    const name = '**' + (u ? u.username : 'Someone') + '**';
+    const used = data.guessesUsed + '/' + data.maxGuesses;
+    const summary = data.isWin
+      ? name + ' solved today\'s Worldle in **' + used + '** guesses!'
+      : name + ' — ❌ DNF\nDidn\'t solve today\'s Worldle';
+    const message = summary + '\n' + (data.grid || '');
     fetch('/game/complete', {
       method: 'POST', headers: authHeaders(),
       body: JSON.stringify({ channelId: discordChannelId, serverId: discordGuildId, message }),

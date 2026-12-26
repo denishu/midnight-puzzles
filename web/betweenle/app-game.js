@@ -231,10 +231,10 @@ async function submitGuess() {
     let message;
     if (data.isWin) {
       const dots = '🔴'.repeat(data.score) + '⚪'.repeat(5 - data.score);
-      message = '🔤 **' + username + '** solved today\'s Betweenle in **' + data.guessesUsed + '** guesses!\nScore: ' + data.score + '/5\n' + dots;
+      message = '**' + username + '** solved today\'s Betweenle in **' + data.guessesUsed + '** guesses!\nScore: ' + data.score + '/5\n' + dots;
     } else {
       // Don't reveal the secret word in the channel post (spoiler for others).
-      message = '🔤 **' + username + '** — ❌ DNF\nDidn\'t solve today\'s Betweenle in ' + data.guessesUsed + '/' + data.maxGuesses + ' guesses';
+      message = '**' + username + '** — ❌ DNF\nDidn\'t solve today\'s Betweenle in ' + data.guessesUsed + '/' + data.maxGuesses + ' guesses';
     }
     fetch('/game/complete', {
       method: 'POST',

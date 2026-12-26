@@ -141,6 +141,13 @@ img.flag { width: 1.1em; height: 1.1em; margin-right: 4px; vertical-align: -0.18
   border-radius: var(--radius-md); background: var(--game-accent); color: #fff;
   font-family: var(--font-body); font-weight: 700; cursor: pointer;
 }
+
+/* Mobile: Discord's Activity top bar overlaps the header, so push it down
+   (same value as Semantle and Duotrigordle). The km/mi button moves with it. */
+@media (max-width: 600px) {
+  #header { padding-top: 47px; }
+  #units-btn { top: 47px; }
+}
 </style>
 </head>
 <body>
@@ -183,6 +190,6 @@ img.flag { width: 1.1em; height: 1.1em; margin-right: 4px; vertical-align: -0.18
     </div>
   </div>
 
-  <script type="module" src="app-game.js?v=2"></script>
+  <script type="module" src="app-game.js?v=3"></script>
 </body>
 </html>

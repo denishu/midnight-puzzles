@@ -239,7 +239,7 @@ export class WorldleBot extends BaseBotApplication {
       await interaction.deferReply({ ephemeral: true });
       await this.userRepo.upsertUser(interaction.user.id, interaction.user.username);
       const state = await this.getSession(interaction.user.id, interaction.guildId ?? 'dm');
-      const embed = EmbedBuilder.createGameEmbed('worldle', `🌍 Worldle #${puzzleNumber(new Date())} — Guess the Country`);
+      const embed = EmbedBuilder.createGameEmbed('worldle', '🌍 Worldle — Guess the Country');
       if (state.isComplete) {
         embed.setDescription(state.isWin
           ? `You already found **${this.label(state.targetIso)}** in ${state.guesses.length}/${MAX_GUESSES}!\n\n${this.buildBoard(state)}`
@@ -273,7 +273,7 @@ export class WorldleBot extends BaseBotApplication {
       if (!outcome.ok) { await interaction.editReply({ content: outcome.error }); return; }
       await this.saveState(interaction.user.id, state);
 
-      const embed = EmbedBuilder.createGameEmbed('worldle', `🌍 Worldle #${puzzleNumber(new Date())}`);
+      const embed = EmbedBuilder.createGameEmbed('worldle', '🌍 Worldle');
       embed.setDescription(this.buildBoard(state));
       let attachment: AttachmentBuilder | null = null;
       if (state.isComplete) {

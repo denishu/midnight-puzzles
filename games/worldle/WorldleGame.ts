@@ -209,14 +209,17 @@ export function shareGrid(state: WorldleState): string {
 }
 
 /**
- * Body of a completion post in Discord, e.g.
- *   **denis** — 4 guesses
+ * Body of a completion post in Discord, worded like the other games' posts:
+ *   **denis** solved today's Worldle in **5/6** guesses!
  *   🟩🟩⬛⬛⬛↘️
  *   ...
- * A loss shows "❌ DNF" instead of the guess count. Never names the country.
+ * A loss: "**denis** — ❌ DNF" + "Didn't solve today's Worldle".
+ * Never names the country.
  */
 export function resultMessage(username: string, state: WorldleState): string {
-  const n = state.guesses.length;
-  const summary = state.isWin ? `${n} guess${n === 1 ? '' : 'es'}` : '❌ DNF';
-  return `**${username}** — ${summary}\n${shareGrid(state)}`;
+  const used = `${state.guesses.length}/${MAX_GUESSES}`;
+  const summary = state.isWin
+    ? `**${username}** solved today's Worldle in **${used}** guesses!`
+    : `**${username}** — ❌ DNF\nDidn't solve today's Worldle`;
+  return `${summary}\n${shareGrid(state)}`;
 }

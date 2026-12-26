@@ -183,6 +183,12 @@ body {
 }
 #game-over.active { display: flex; }
 #game-over h2 { font-family: var(--font-display); font-size: 28px; }
+
+/* Mobile: Discord's Activity top bar overlaps the header, so push it down
+   (same value as Semantle and Duotrigordle). */
+@media (max-width: 600px) {
+  #header { padding-top: 47px; }
+}
 #game-over.win h2 { color: var(--chartreuse); }
 #game-over.loss h2 { color: var(--sand); }
 #game-over p { font-size: 15px; color: var(--muted); line-height: 1.6; }
@@ -237,6 +243,6 @@ body {
     </div>
   </div>
 
-  <script type="module" src="app-game.js?v=1"></script>
+  <script type="module" src="app-game.js?v=2"></script>
 </body>
 </html>
