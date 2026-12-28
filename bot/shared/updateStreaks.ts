@@ -109,8 +109,8 @@ export function iterableGuildResolver(guilds: Iterable<GuildLike>): GuildResolve
  *   fallback) or a plain iterable of guilds (wrapped into a resolver). Passing
  *   an iterable means misses cannot be back-filled -- use a resolver in prod.
  * @param windowDays how many days of completions to consider (match the purge
- *   window, default 7). The "just-finished day" for lapse detection is derived
- *   from the newest puzzle_date observed, falling back to yesterday.
+ *   window, default 7). The "just-finished day" for lapse detection is always
+ *   yesterday (UTC); completions of today's puzzle are left for the next run.
  */
 export async function updateStreaks(
   gameType: string,
@@ -121,7 +121,16 @@ export async function updateStreaks(
   windowDays = 7,
 ): Promise<void> {
   try {
-    const sessions = await sessionRepo.getCompletedSessionsInWindow(gameType, windowDays);
+    // The just-finished puzzle day (UTC). The nightly job runs a few minutes
+    // after midnight, so the window can already hold completions of TODAY's
+    // puzzle. Those must be ignored here: counting them would make "today" the
+    // lapse reference, and every streak that (correctly) ended yesterday would
+    // be zeroed. They are counted by the next night's run instead.
+    const y = new Date(); y.setUTCDate(y.getUTCDate() - 1);
+    const yesterday = y.toISOString().split('T')[0]!;
+
+    const sessions = (await sessionRepo.getCompletedSessionsInWindow(gameType, windowDays))
+      .filter(s => s.puzzleDate.toISOString().split('T')[0]! <= yesterday);
 
     // Build completed-date sets per scope, applying the shared predicate and
     // excluding synthetic servers/users.
@@ -145,13 +154,6 @@ export async function updateStreaks(
         if (!playerKeys.has(pKey)) playerKeys.set(pKey, { serverId: s.serverId, userId: s.userId });
       }
     }
-
-    // The day whose completion we check for lapse: the most recent puzzle_date
-    // seen, else yesterday. (All scopes share the same daily cadence.)
-    const allDates = sessions.map(s => s.puzzleDate.toISOString().split('T')[0]!).sort();
-    const latestDate = allDates.length ? allDates[allDates.length - 1]! : (() => {
-      const y = new Date(); y.setUTCDate(y.getUTCDate() - 1); return y.toISOString().split('T')[0]!;
-    })();
 
     // Membership gate: resolve every candidate server ONCE. A server resolves
     // iff the bot is a member of it (resolver.resolve returns the guild);
@@ -177,9 +179,9 @@ export async function updateStreaks(
     }
 
     // Lapse handling: zero every active streak for this game whose last counted
-    // day is older than latestDate. One set-based UPDATE covers both scopes AND
+    // day is older than yesterday. One set-based UPDATE covers both scopes AND
     // scopes that stopped playing entirely (which wouldn't appear above).
-    await streakRepo.resetAllLapsed(gameType, latestDate);
+    await streakRepo.resetAllLapsed(gameType, yesterday);
 
     // Capture guild display metadata for the public leaderboard, reusing the
     // guilds already resolved above (no second fetch). Only bot-member guilds

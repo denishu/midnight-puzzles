@@ -269,7 +269,11 @@ export class BaseGameServer {
 
     await this.ctx.userRepo.upsertUser(id, username || 'activity_user_' + id);
     const sessionId = await this.hooks.startSession(id, guildId || 'activity');
-    this.userSessions.set(id, sessionId);
+    // Only cache sessions tied to a real guild. A request can arrive without a
+    // guildId (e.g. a guess sent while the client is still logging in); its
+    // 'activity' session stays uncached so the next request that does carry a
+    // guild reaches startSession, which moves the session onto that guild.
+    if (guildId) this.userSessions.set(id, sessionId);
     return sessionId;
   }
 

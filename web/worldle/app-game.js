@@ -7,6 +7,8 @@ let sessionUserId = null;
 let discordGuildId = null;
 let discordChannelId = null;
 let gameOver = false;
+/** True once boot() has the Discord identity and today's state. */
+let booted = false;
 let lastState = null;
 let units = localStorage.getItem('worldle_units') === 'mi' ? 'mi' : 'km';
 
@@ -207,7 +209,9 @@ async function loadCountries() {
 }
 
 async function submitGuess() {
-  if (gameOver) return;
+  // A guess sent before boot() finishes would go out without the Discord user
+  // and guild ids, and the server would file the game under 'activity'.
+  if (!booted || gameOver) return;
   const input = $('guess-input');
   const country = input.value.trim();
   if (!country) { setStatus('Type a country name.'); input.focus(); return; }
@@ -277,10 +281,18 @@ $('info-close').addEventListener('click', () => $('info-popup').classList.remove
 $('go-close').addEventListener('click', () => $('game-over').classList.remove('active'));
 
 async function boot() {
+  // Keep the input locked until we know who the player is and where they are.
+  $('guess-input').disabled = true;
+  $('submit-btn').disabled = true;
   const discord = await initDiscord();
   if (discord) { sessionUserId = discord.user.id; discordGuildId = discord.guildId; discordChannelId = discord.channelId; }
   await Promise.all([loadState(), loadSilhouette(), loadCountries()]);
-  if (!gameOver) $('guess-input').focus();
+  booted = true;
+  if (!gameOver) {
+    $('guess-input').disabled = false;
+    $('submit-btn').disabled = false;
+    $('guess-input').focus();
+  }
 }
 
 boot().catch(e => { console.error('boot failed', e); setStatus('Failed to load. Refresh to retry.'); });

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { config } from 'dotenv';
 import * as fs from 'fs';
-import { AttachmentBuilder, AutocompleteInteraction } from 'discord.js';
+import { AttachmentBuilder, AutocompleteInteraction, PermissionsBitField } from 'discord.js';
 import { BaseBotApplication } from './shared/BaseBotApplication';
 import { resolveSendableChannel } from './shared/resolveSendableChannel';
 import { Logger } from '../core/utils/Logger';
@@ -333,6 +333,26 @@ export class WorldleBot extends BaseBotApplication {
     await interaction.reply({ embeds: [embed], ephemeral: true });
   }
 
+  /** Permissions the daily post needs (the silhouette is an uploaded file). */
+  private static readonly DAILY_POST_PERMISSIONS: Array<[bigint, string]> = [
+    [PermissionsBitField.Flags.ViewChannel, 'View Channel'],
+    [PermissionsBitField.Flags.SendMessages, 'Send Messages'],
+    [PermissionsBitField.Flags.EmbedLinks, 'Embed Links'],
+    [PermissionsBitField.Flags.AttachFiles, 'Attach Files'],
+  ];
+
+  /** Names of the daily-post permissions the bot lacks in the interaction's channel. */
+  private missingChannelPermissions(interaction: any): string[] {
+    const all = WorldleBot.DAILY_POST_PERMISSIONS.map(([, name]) => name);
+    const guild = interaction.guild;
+    const me = guild?.members?.me;
+    const channel = guild?.channels?.cache.get(interaction.channelId);
+    if (!me || !channel || typeof channel.permissionsFor !== 'function') return all;
+    const perms = channel.permissionsFor(me);
+    if (!perms) return all;
+    return WorldleBot.DAILY_POST_PERMISSIONS.filter(([flag]) => !perms.has(flag)).map(([, name]) => name);
+  }
+
   private async handleSetChannel(interaction: any): Promise<void> {
     try {
       if (!interaction.memberPermissions?.has('ManageGuild')) {
@@ -345,6 +365,23 @@ export class WorldleBot extends BaseBotApplication {
         return;
       }
       await this.configRepo.setChannelId(guildId, interaction.channelId, 'worldle');
+
+      // Slash commands work in channels the bot itself can't see or post in, so
+      // a successful /setchannel doesn't prove the daily post will land here.
+      // If it can't, the daily post silently falls back to the system (welcome)
+      // channel. Tell the admin up front which permissions are missing.
+      const missing = this.missingChannelPermissions(interaction);
+      if (missing.length > 0) {
+        await interaction.reply({
+          content:
+            `⚠️ Saved <#${interaction.channelId}> as the daily channel, but I can't post here yet. ` +
+            `I'm missing: **${missing.join(', ')}**.\n` +
+            `Grant these to the Worldle bot (or its role) in this channel's permissions. ` +
+            `Until then, daily puzzles go to the server's system channel instead.`,
+          ephemeral: true,
+        });
+        return;
+      }
       await interaction.reply({ content: `✅ Daily puzzle messages will now be posted in <#${interaction.channelId}>`, ephemeral: true });
     } catch (error) {
       this.logger.error('Error in /setchannel:', error);
