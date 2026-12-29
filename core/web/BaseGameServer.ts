@@ -284,11 +284,13 @@ export class BaseGameServer {
 
   /**
    * Whether dev-only routes (e.g. `/game/reset`, which deletes the caller's
-   * game for the day) should be registered. Off in production so players
-   * can't replay a puzzle they already know the answer to.
+   * game for the day) should be registered. Opt-in via `ENABLE_DEV_ROUTES=1`
+   * in a local `.env`; never set it on the server, or players could replay a
+   * puzzle they already know the answer to. Deliberately not tied to
+   * NODE_ENV, which the production box doesn't set.
    */
   static devRoutesEnabled(): boolean {
-    return process.env.NODE_ENV !== 'production';
+    return process.env.ENABLE_DEV_ROUTES === '1';
   }
 
   // --- Common middleware + routes -------------------------------------------

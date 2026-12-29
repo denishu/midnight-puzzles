@@ -141,7 +141,7 @@ server.listen(
       res.json({ isValid: true, ...view(state) });
     });
 
-    // Reset session (local testing only; not registered in production).
+    // Reset session (local testing only; needs ENABLE_DEV_ROUTES=1 in .env).
     if (BaseGameServer.devRoutesEnabled()) {
       app.post('/game/reset', async (req, res) => {
         const id = resolveUserId(req);
