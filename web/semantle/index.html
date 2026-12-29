@@ -48,7 +48,7 @@ body {
 }
 #input-row { display: flex; gap: 8px; }
 #guess-input {
-  flex: 1; padding: 12px 14px; border-radius: var(--radius-md);
+  flex: 1; min-width: 0; padding: 12px 14px; border-radius: var(--radius-md);
   border: 1px solid var(--border); background: hsla(250, 40%, 14%, 0.6);
   color: var(--fg); font-size: 15px; font-family: var(--font-body);
   outline: none; transition: border-color var(--t-fast), box-shadow var(--t-fast);
@@ -103,6 +103,37 @@ body {
 #map-wrap.collapsed #map-bar { display: block; }
 @media (max-width: 600px) {
   #map-wrap { height: clamp(160px, 30vh, 360px); }
+}
+/* Narrow screens: #panel is transparent to layout, so the column order is
+   header, input, map, list. */
+#panel { display: contents; }
+#header { order: 1; }
+#input-area { order: 2; }
+#map-wrap { order: 3; }
+#guess-list { order: 4; }
+
+/* Wide screens (same breakpoint as Travle), map shown and open: the map fills
+   the whole Activity and the header, input and list float over it as a
+   translucent panel on the right. The disc is centred in the uncovered part
+   (--map-inset-right). Collapsing the map returns to the centred column. */
+@media (min-width: 769px) {
+  #app:has(#map-wrap.show:not(.collapsed)) { max-width: none; position: relative; box-shadow: none; }
+  #app:has(#map-wrap.show:not(.collapsed)) #map-wrap {
+    position: absolute; inset: 0; height: auto; border-bottom: none;
+    --map-inset-right: 412px;   /* panel width + its margin + a little air */
+  }
+  #app:has(#map-wrap.show:not(.collapsed)) #map-controls { right: auto; left: 16px; top: 16px; }
+  #app:has(#map-wrap.show:not(.collapsed)) #panel {
+    display: flex; flex-direction: column; position: absolute; z-index: 1;
+    top: 16px; right: 16px; bottom: 16px; width: 380px; overflow: hidden;
+    background: hsla(250, 42%, 11%, 0.55); border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  #app:has(#map-wrap.show:not(.collapsed)) #header { background: none; padding: 20px 20px 16px; }
+  #app:has(#map-wrap.show:not(.collapsed)) #input-area { padding: 14px 20px; }
+  #app:has(#map-wrap.show:not(.collapsed)) #guess-list { padding: 12px 16px; min-height: 0; }
+  #app:has(#map-wrap.show:not(.collapsed)) .guess-bar { flex-basis: 90px; }
 }
 
 /* Guess list */
@@ -188,6 +219,7 @@ body {
 </style>
 
 <div id="app">
+<div id="panel">
 <div id="header">
   <h1>🔮 Semantle <span id="info-btn" title="How to play" style="display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; border:1.5px solid currentColor; font-size:14px; font-weight:400; font-style:normal; font-family:var(--font-body); cursor:pointer; opacity:0.5; vertical-align:middle; margin-left:6px; transition:opacity 0.2s; text-transform:none;">i</span></h1>
   <div id="hints"></div>
@@ -200,6 +232,8 @@ body {
     <button id="submit-btn">Guess</button>
   </div>
 </div>
+<div id="guess-list"></div>
+</div>
 <div id="map-wrap">
   <div id="map"></div>
   <div id="map-controls">
@@ -208,7 +242,6 @@ body {
   </div>
   <button id="map-bar" title="Show map">🌌 Show map ▾</button>
 </div>
-<div id="guess-list"></div>
 </div>
 <div id="status-bar"></div>
 <div id="game-over">

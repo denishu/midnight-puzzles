@@ -2,7 +2,7 @@
 
 import { initDiscord, getDiscordUser, getDiscordChannelId, getDiscordGuildId, getSessionToken } from './dist/discord-sdk.js?v=3';
 import { spawnConfetti } from './shared/confetti.js';
-import { createMap } from './map.js?v=1';
+import { createMap } from './map.js?v=2';
 
 // Galaxy map of word meanings. Hidden until the server says it's available.
 const mapWrap = document.getElementById('map-wrap');

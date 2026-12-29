@@ -11,7 +11,8 @@
 
 const INT16_SCALE = 32767;
 const LABEL_BEST = 10;      // always label the player's 10 best guesses
-const MIN_ZOOM = 1;
+const MIN_ZOOM = 1;         // whole disc visible
+const DEFAULT_ZOOM = 1.3;   // starting view (and recentre): slightly in, the far rim is mostly misses
 const MAX_ZOOM = 40;
 const HIT_RADIUS = 12;      // CSS px for hovering/tapping a guess dot
 
@@ -53,13 +54,17 @@ export function createMap(container, opts) {
   let hoverWord = null;     // word under the mouse on the map
   let answer = null;        // target word once solved
   let W = 0, H = 0, dpr = 1;
-  let zoom = 1, vx = 0, vy = 0;   // view: zoom and the unit-disc point at the canvas centre
+  let zoom = DEFAULT_ZOOM, vx = 0, vy = 0;   // view: zoom and the unit-disc point at the canvas centre
   let frame = 0;
 
   // --- geometry ---
-  const radius = () => (Math.min(W, H) / 2) * 0.92;
-  const toScreen = (x, y) => [W / 2 + (x - vx) * radius() * zoom, H / 2 + (y - vy) * radius() * zoom];
-  const toUnit = (sx, sy) => [vx + (sx - W / 2) / (radius() * zoom), vy + (sy - H / 2) / (radius() * zoom)];
+  // insetR: device px on the right covered by an overlay panel (CSS
+  // --map-inset-right). The disc is centred and sized in the uncovered part.
+  let insetR = 0;
+  const midX = () => (W - insetR) / 2;
+  const radius = () => (Math.min(W - insetR, H) / 2) * 0.92;
+  const toScreen = (x, y) => [midX() + (x - vx) * radius() * zoom, H / 2 + (y - vy) * radius() * zoom];
+  const toUnit = (sx, sy) => [vx + (sx - midX()) / (radius() * zoom), vy + (sy - H / 2) / (radius() * zoom)];
 
   function clampView() {
     zoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoom));
@@ -72,7 +77,7 @@ export function createMap(container, opts) {
     zoom *= factor;
     clampView();
     // Keep the point under the cursor fixed.
-    vx = ux - (sx - W / 2) / (radius() * zoom);
+    vx = ux - (sx - midX()) / (radius() * zoom);
     vy = uy - (sy - H / 2) / (radius() * zoom);
     clampView();
     redraw();
@@ -91,7 +96,7 @@ export function createMap(container, opts) {
     // Dots grow a little when zoomed in so the arms stay readable.
     const size = Math.max(1, Math.round(dpr * 1.6 * Math.min(2, 1 + (zoom - 1) * 0.12)));
     const half = size >> 1;
-    const R = radius() * zoom, cx = W / 2 - vx * R, cy = H / 2 - vy * R;
+    const R = radius() * zoom, cx = midX() - vx * R, cy = H / 2 - vy * R;
     // Same number of dots in a smaller disc means more overlap, so scale the
     // opacity by screen density (tuned on a 550 px radius disc with 2.2 px dots).
     const cssR = R / dpr, cssDot = size / dpr;
@@ -305,6 +310,8 @@ export function createMap(container, opts) {
     dpr = window.devicePixelRatio || 1;
     W = Math.max(1, Math.round(container.clientWidth * dpr));
     H = Math.max(1, Math.round(container.clientHeight * dpr));
+    const inset = parseFloat(getComputedStyle(container).getPropertyValue('--map-inset-right')) || 0;
+    insetR = Math.min(W - 1, Math.round(inset * dpr));
     canvas.width = W; canvas.height = H;
     draw();
   }).observe(container);
@@ -321,6 +328,6 @@ export function createMap(container, opts) {
     setGuesses(list) { guesses = list; redraw(); },
     setHighlight(word) { if (word !== highlight) { highlight = word; redraw(); } },
     setAnswer(word) { answer = word; redraw(); },
-    recenter() { zoom = 1; vx = 0; vy = 0; redraw(); },
+    recenter() { zoom = DEFAULT_ZOOM; vx = 0; vy = 0; redraw(); },
   };
 }
