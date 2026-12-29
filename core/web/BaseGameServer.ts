@@ -282,6 +282,15 @@ export class BaseGameServer {
     this.userSessions.delete(id);
   }
 
+  /**
+   * Whether dev-only routes (e.g. `/game/reset`, which deletes the caller's
+   * game for the day) should be registered. Off in production so players
+   * can't replay a puzzle they already know the answer to.
+   */
+  static devRoutesEnabled(): boolean {
+    return process.env.NODE_ENV !== 'production';
+  }
+
   // --- Common middleware + routes -------------------------------------------
 
   private installCommonMiddleware(): void {

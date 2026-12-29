@@ -141,17 +141,20 @@ server.listen(
       res.json({ isValid: true, ...view(state) });
     });
 
-    app.post('/game/reset', async (req, res) => {
-      const id = resolveUserId(req);
-      base.forgetSession(id);
-      anonStates.delete(id);
-      if (id !== 'default' && !id.startsWith('local_')) {
-        const dbSession = await ctx.sessionRepo.getActiveSession(id, 'betweenle', new Date());
-        if (dbSession) await ctx.sessionRepo.deleteSession(dbSession.id);
-      }
-      const sessionId = await base.getOrCreateSession(id);
-      const state = sessionId ? await loadPersisted(sessionId) : getAnonState(id);
-      res.json(view(state!));
-    });
+    // Reset session (local testing only; not registered in production).
+    if (BaseGameServer.devRoutesEnabled()) {
+      app.post('/game/reset', async (req, res) => {
+        const id = resolveUserId(req);
+        base.forgetSession(id);
+        anonStates.delete(id);
+        if (id !== 'default' && !id.startsWith('local_')) {
+          const dbSession = await ctx.sessionRepo.getActiveSession(id, 'betweenle', new Date());
+          if (dbSession) await ctx.sessionRepo.deleteSession(dbSession.id);
+        }
+        const sessionId = await base.getOrCreateSession(id);
+        const state = sessionId ? await loadPersisted(sessionId) : getAnonState(id);
+        res.json(view(state!));
+      });
+    }
   },
 );

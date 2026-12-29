@@ -154,13 +154,15 @@ async (ctx) => {
     }
   });
 
-  // Reset session (for testing)
-  app.post('/game/reset', async (req, res) => {
-    const userId = resolveUserId(req);
-    log.debug('[reset]', { userId });
-    base.forgetSession(userId);
-    const dbSession = await base.context.sessionRepo.getActiveSession(userId, 'semantle', new Date());
-    if (dbSession) await base.context.sessionRepo.deleteSession(dbSession.id);
-    res.json({ ok: true, message: 'Reset. Restart the server to fully clear in-memory caches.' });
-  });
+  // Reset session (local testing only; not registered in production).
+  if (BaseGameServer.devRoutesEnabled()) {
+    app.post('/game/reset', async (req, res) => {
+      const userId = resolveUserId(req);
+      log.debug('[reset]', { userId });
+      base.forgetSession(userId);
+      const dbSession = await base.context.sessionRepo.getActiveSession(userId, 'semantle', new Date());
+      if (dbSession) await base.context.sessionRepo.deleteSession(dbSession.id);
+      res.json({ ok: true, message: 'Reset. Restart the server to fully clear in-memory caches.' });
+    });
+  }
 },);

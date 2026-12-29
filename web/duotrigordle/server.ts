@@ -161,8 +161,8 @@ async (ctx) => {
     res.json(buildStateResponse(live));
   });
 
-  // Reset session (testing)
-  app.post('/game/reset', async (req, res) => {
+  // Reset session (local testing only; not registered in production).
+  if (BaseGameServer.devRoutesEnabled()) app.post('/game/reset', async (req, res) => {
     const id = resolveUserId(req);
     log.debug('[reset]', { id });
 
