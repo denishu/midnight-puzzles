@@ -53,6 +53,8 @@ data/dictionaries/glove.*.txt
 data/dictionaries/rankings-840b.json
 *.vec
 *.bin
+# Semantle map angles (234 KB, server-only; built by scripts/semantle/build-angles.ts)
+!data/dictionaries/semantle-angles.bin
 
 data/raw/
 # Docker
