@@ -127,4 +127,47 @@ describeVectors('SemanticEngine', () => {
       expect(hint2!.word).not.toBe(hint1!.word);
     });
   });
+
+  describe('map', () => {
+    it('is available when the angle file is present', () => {
+      expect(engine.hasMap()).toBe(true);
+    });
+
+    it('agrees with the precomputed top-1000 ranks', () => {
+      const data = engine.getSemanticData('river');
+      for (const [word, rank] of data.rankings.entries()) {
+        expect(engine.getMapPoint('river', word)!.rank).toBe(rank);
+      }
+    });
+
+    it('ranks words past 1000 and places them further out', () => {
+      const near = engine.getMapPoint('river', 'stream')!;
+      const far = engine.getMapPoint('river', 'computer')!;
+      expect(far.rank).toBeGreaterThan(1000);
+      expect(Math.hypot(far.x, far.y)).toBeGreaterThan(Math.hypot(near.x, near.y));
+    });
+
+    it('puts the answer at the centre', () => {
+      const p = engine.getMapPoint('river', 'river')!;
+      expect(p.rank).toBe(0);
+      expect(Math.hypot(p.x, p.y)).toBe(0);
+    });
+
+    it('returns null for unknown words', () => {
+      expect(engine.getMapPoint('river', 'xyzzyplugh')).toBeNull();
+    });
+
+    it('sends one point per word except the answer, all inside the disc', () => {
+      const buf = engine.getMapBuffer('river')!;
+      expect(buf.length).toBe((engine.getVocabularySize() - 1) * 4);
+      let minR = Infinity, maxR = 0;
+      for (let k = 0; k < buf.length; k += 4) {
+        const r = Math.hypot(buf.readInt16LE(k), buf.readInt16LE(k + 2)) / 32767;
+        minR = Math.min(minR, r); maxR = Math.max(maxR, r);
+      }
+      // No dot sits on the answer's spot, and none falls outside the unit disc.
+      expect(minR).toBeGreaterThan(0.05);
+      expect(maxR).toBeLessThanOrEqual(1.0001);
+    });
+  });
 });
