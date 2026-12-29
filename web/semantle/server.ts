@@ -31,11 +31,18 @@ const CONFIG: GameServerConfig = {
 
 const server = new BaseGameServer(CONFIG);
 let semantleGame: SemantleGame;
+let semanticEngine: SemanticEngine;
+
+/** Map fields for one guess: full rank (no 1000 cap) and unit-disc position. Empty if the map is off. */
+function mapFields(targetWord: string, word: string): { mapRank?: number; x?: number; y?: number } {
+  const p = semanticEngine.getMapPoint(targetWord, word);
+  return p ? { mapRank: p.rank, x: p.x, y: p.y } : {};
+}
 
 server.listen(// --- init: build the game object, return session hooks ---
 async (ctx) => {
   const dailyPuzzleRepo = new DailyPuzzleRepository(ctx.db);
-  const semanticEngine = new SemanticEngine();
+  semanticEngine = new SemanticEngine();
   semantleGame = new SemantleGame(semanticEngine, ctx.sessionManager, dailyPuzzleRepo);
   await semantleGame.initialize();
   log.info('Semantle game initialized');
@@ -66,13 +73,14 @@ async (ctx) => {
 
       const gameState = await semantleGame.getGameState(sessionId);
       const session = gameState.session;
+      const targetWord = session.gameData.targetWord;
       const guesses = (session.gameData.guesses || []).map((g: any) => ({
         word: g.word,
         similarity: g.similarity,
         rank: g.rank,
+        ...mapFields(targetWord, g.word),
       }));
 
-      const targetWord = session.gameData.targetWord;
       const thresholds = semantleGame.getSimilarityThresholds(targetWord);
 
       res.json({
@@ -81,6 +89,7 @@ async (ctx) => {
         bestRank: session.gameData.bestRank,
         guesses,
         thresholds,
+        hasMap: semanticEngine.hasMap(),
         targetWord: session.isComplete ? session.gameData.targetWord : undefined,
       });
     } catch (e) {
@@ -119,6 +128,7 @@ async (ctx) => {
 
       const currentState = await semantleGame.getGameState(sessionId);
       const serverGuessCount = currentState.session.gameData.guesses?.length || 0;
+      const targetWord = currentState.session.gameData.targetWord;
 
       res.json({
         isValid: result.isValid,
@@ -126,6 +136,7 @@ async (ctx) => {
         isComplete: result.isComplete,
         similarity: result.data?.similarity,
         rank: result.data?.rank,
+        ...(result.isValid ? mapFields(targetWord, cleanWord) : {}),
         bestRank: result.data?.bestRank,
         targetWord: result.isComplete ? result.data?.result?.targetWord : undefined,
         serverGuessCount,
@@ -151,6 +162,26 @@ async (ctx) => {
     } catch (e) {
       log.error('[hint] error', { error: e });
       res.status(500).json({ error: 'failed to get hint' });
+    }
+  });
+
+  // Background dots for the map: binary Int16 (x, y) pairs, little-endian,
+  // scaled by 32767, shuffled, with no words and without the answer itself.
+  app.get('/game/map', async (req, res) => {
+    const userId = resolveUserId(req);
+    const guildId = req.query.guildId as string | undefined;
+
+    try {
+      const sessionId = await base.getOrCreateSession(userId, undefined, guildId);
+      if (!sessionId) { res.status(403).json({ error: 'Discord authentication required' }); return; }
+      const { session } = await semantleGame.getGameState(sessionId);
+      const buf = semanticEngine.getMapBuffer(session.gameData.targetWord);
+      if (!buf) { res.status(404).json({ error: 'map unavailable' }); return; }
+      res.set({ 'Content-Type': 'application/octet-stream', 'Cache-Control': 'no-store' });
+      res.send(buf);
+    } catch (e) {
+      log.error('[map] error', { error: e });
+      res.status(500).json({ error: 'failed to get map' });
     }
   });
 

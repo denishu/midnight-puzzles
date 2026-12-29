@@ -2,6 +2,7 @@ import { Logger } from '../../core/utils/Logger';
 import * as fsSync from 'fs';
 import * as readline from 'readline';
 import * as path from 'path';
+import { decodeAngle, mapPosition, MAP_INT16_SCALE } from './semantleMap';
 
 export interface WordSimilarity {
   word: string;
@@ -16,6 +17,15 @@ export interface SemanticData {
 }
 
 const VECTOR_DIM = 300;
+const MAP_CACHE_SIZE = 2;
+
+/** Insert into a small cache, dropping the oldest entry past MAP_CACHE_SIZE. */
+function remember<V>(cache: Map<string, V>, key: string, value: V): void {
+  cache.set(key, value);
+  while (cache.size > MAP_CACHE_SIZE) cache.delete(cache.keys().next().value!);
+}
+
+const round4 = (v: number) => Math.round(v * 10000) / 10000;
 const DICT_DIR = path.join(process.cwd(), 'data/dictionaries');
 
 /**
@@ -40,6 +50,13 @@ export class SemanticEngine {
   // Precomputed rankings (target -> { word -> rank })
   private precomputedRankings: Map<string, Map<string, number>> = new Map();
 
+  // Map (galaxy view): fixed angle per word, plus per-target caches. Each
+  // cache holds the last MAP_CACHE_SIZE targets (today, and yesterday across
+  // the UTC rollover).
+  private angles: Uint16Array | null = null;
+  private fullRankCache: Map<string, Uint32Array> = new Map();
+  private mapBufferCache: Map<string, Buffer> = new Map();
+
   // Legacy support
   private wordVectors: Map<string, number[]> = new Map();
   private vocabulary: Set<string> = new Set();
@@ -60,6 +77,7 @@ export class SemanticEngine {
       const loaded = this.loadBinaryData();
       if (loaded) {
         this.loadPrecomputedRankings();
+        this.loadAngles();
         this.logger.info(`Semantic engine initialized with ${this.vocabWords.length} words (binary format)`);
         return;
       }
@@ -129,6 +147,97 @@ export class SemanticEngine {
     } catch (e) {
       this.logger.warn('No precomputed rankings found');
     }
+  }
+
+  /** Load the fixed map angles. The map stays disabled if the file is missing or doesn't match the vocab. */
+  private loadAngles(): void {
+    const anglesPath = path.join(DICT_DIR, 'semantle-angles.bin');
+    if (!fsSync.existsSync(anglesPath)) {
+      this.logger.warn('semantle-angles.bin not found; map disabled');
+      return;
+    }
+    const buf = fsSync.readFileSync(anglesPath);
+    if (buf.length !== this.vocabWords.length * 2) {
+      this.logger.warn(`semantle-angles.bin has ${buf.length / 2} entries but vocab has ${this.vocabWords.length}; map disabled`);
+      return;
+    }
+    // Copy into an aligned buffer; Buffer offsets from readFileSync aren't guaranteed to be even.
+    this.angles = new Uint16Array(this.vocabWords.length);
+    for (let i = 0; i < this.angles.length; i++) this.angles[i] = buf.readUInt16LE(i * 2);
+    this.logger.info('Loaded map angles');
+  }
+
+  // --- Map (galaxy view) ---
+
+  /** Whether the map can be shown (binary vectors and angles both loaded). */
+  hasMap(): boolean {
+    return this.angles !== null && this.vectors !== null;
+  }
+
+  /**
+   * Rank of every vocab word against the target: 0 for the target, 1 for its
+   * nearest word, ... N-1. Indexed by vocab position. ~130 ms, cached per target.
+   */
+  private fullRanking(target: string): Uint32Array | null {
+    const cached = this.fullRankCache.get(target);
+    if (cached) return cached;
+    const t = this.vocabIndex.get(target);
+    if (t === undefined || !this.vectors || !this.norms) return null;
+
+    const n = this.vocabWords.length;
+    const sims = new Float32Array(n);
+    for (let i = 0; i < n; i++) sims[i] = this.cosineSimilarityBinary(t, i);
+    sims[t] = 2; // the target always ranks first
+    const order = new Uint32Array(n);
+    for (let i = 0; i < n; i++) order[i] = i;
+    order.sort((a, b) => sims[b]! - sims[a]! || a - b);
+    const rank = new Uint32Array(n);
+    for (let r = 0; r < n; r++) rank[order[r]!] = r;
+
+    remember(this.fullRankCache, target, rank);
+    return rank;
+  }
+
+  /** Full rank (no 1000 cap) and map position of a guess, or null if the map is off or the word is unknown. */
+  getMapPoint(targetWord: string, guessWord: string): { rank: number; x: number; y: number } | null {
+    if (!this.angles) return null;
+    const target = targetWord.toLowerCase();
+    const w = this.vocabIndex.get(guessWord.toLowerCase());
+    const rank = this.fullRanking(target);
+    if (w === undefined || !rank) return null;
+    const { x, y } = mapPosition(rank[w]!, decodeAngle(this.angles[w]!), this.vocabWords.length);
+    return { rank: rank[w]!, x: round4(x), y: round4(y) };
+  }
+
+  /**
+   * Background dots for the map: one Int16 (x, y) pair per word, little-endian,
+   * scaled by MAP_INT16_SCALE, in random order and without the words or the
+   * target itself. ~480 KB, cached per target.
+   */
+  getMapBuffer(targetWord: string): Buffer | null {
+    const target = targetWord.toLowerCase();
+    const cached = this.mapBufferCache.get(target);
+    if (cached) return cached;
+    const rank = this.angles ? this.fullRanking(target) : null;
+    const t = this.vocabIndex.get(target);
+    if (!rank || t === undefined) return null;
+
+    const n = this.vocabWords.length;
+    const ids: number[] = [];
+    for (let i = 0; i < n; i++) if (i !== t) ids.push(i);
+    for (let i = ids.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [ids[i], ids[j]] = [ids[j]!, ids[i]!];
+    }
+    const buf = Buffer.alloc(ids.length * 4);
+    ids.forEach((w, k) => {
+      const { x, y } = mapPosition(rank[w]!, decodeAngle(this.angles![w]!), n);
+      buf.writeInt16LE(Math.round(x * MAP_INT16_SCALE), k * 4);
+      buf.writeInt16LE(Math.round(y * MAP_INT16_SCALE), k * 4 + 2);
+    });
+
+    remember(this.mapBufferCache, target, buf);
+    return buf;
   }
 
   // --- Core API ---
