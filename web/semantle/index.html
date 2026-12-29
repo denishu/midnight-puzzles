@@ -75,9 +75,41 @@ body {
 </head>
 <body>
 <style>
+/* Map (galaxy of word meanings) */
+#map-wrap {
+  display: none; position: relative; flex: 0 0 auto;
+  height: clamp(180px, 38vh, 420px); border-bottom: 1px solid var(--border);
+}
+#map-wrap.show { display: block; }
+#map { position: absolute; inset: 0; }
+.map-canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.map-canvas:active { cursor: grabbing; }
+#map-controls { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
+.map-btn {
+  width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border);
+  background: hsla(250, 42%, 13%, 0.85); color: var(--muted);
+  font-size: 16px; line-height: 1; cursor: pointer; transition: color var(--t-fast);
+}
+.map-btn:hover { color: var(--fg); }
+/* Collapsed: just a thin bar that reopens the map. */
+#map-bar {
+  display: none; width: 100%; height: 100%; border: none; background: none;
+  color: var(--muted); font-family: var(--font-body); font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: color var(--t-fast);
+}
+#map-bar:hover { color: var(--fg); }
+#map-wrap.collapsed { height: 36px; }
+#map-wrap.collapsed #map, #map-wrap.collapsed #map-controls { display: none; }
+#map-wrap.collapsed #map-bar { display: block; }
+@media (max-width: 600px) {
+  #map-wrap { height: clamp(160px, 30vh, 360px); }
+}
+
 /* Guess list */
 #guess-list {
   flex: 1; overflow-y: auto; padding: 12px 24px;
+  /* Dark scrollbar instead of the browser's default light one. */
+  color-scheme: dark; scrollbar-color: var(--card-border) transparent;
 }
 .guess-row {
   display: flex; align-items: center; gap: 12px; padding: 10px 14px;
@@ -168,6 +200,14 @@ body {
     <button id="submit-btn">Guess</button>
   </div>
 </div>
+<div id="map-wrap">
+  <div id="map"></div>
+  <div id="map-controls">
+    <button id="map-recenter" class="map-btn" title="Recentre map" aria-label="Recentre map">⌖</button>
+    <button id="map-collapse" class="map-btn" title="Hide map" aria-label="Hide map">▴</button>
+  </div>
+  <button id="map-bar" title="Show map">🌌 Show map ▾</button>
+</div>
 <div id="guess-list"></div>
 </div>
 <div id="status-bar"></div>
@@ -188,11 +228,12 @@ body {
       <span class="mp-legend" style="background:#60a5fa"></span> Tepid — above 25% similarity<br>
       <span class="mp-legend" style="background:hsl(250,15%,45%)"></span> Cold — below 25% similarity
     </p>
+    <p>The <b>map</b> places every word by meaning: the secret word is at the centre, and closer dots are more similar. Your guesses light up in their colour. Drag to pan, scroll or pinch to zoom, and hover or tap a guess to see its name.</p>
     <p>Use the 💡 button for a hint. Keep guessing until you find the exact word!</p>
     <button id="info-close" class="mp-gotit">Got it</button>
   </div>
 </div>
 
-<script type="module" src="app-game.js?v=8"></script>
+<script type="module" src="app-game.js?v=9"></script>
 </body>
 </html>

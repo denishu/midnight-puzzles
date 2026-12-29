@@ -2,6 +2,15 @@
 
 import { initDiscord, getDiscordUser, getDiscordChannelId, getDiscordGuildId, getSessionToken } from './dist/discord-sdk.js?v=3';
 import { spawnConfetti } from './shared/confetti.js';
+import { createMap } from './map.js?v=1';
+
+// Galaxy map of word meanings. Hidden until the server says it's available.
+const mapWrap = document.getElementById('map-wrap');
+const map = createMap(document.getElementById('map'), {
+  tempOf: g => getTemp(g.rank, g.similarity),
+  // Same rank display as the list: a number only inside the top 1000.
+  rankText: g => (g.rank ? '#' + g.rank : null),
+});
 
 let sessionUserId = null;
 let discordChannelId = null;
@@ -12,9 +21,11 @@ let gameOver = false;
 // Build headers for /game requests, including the verified session token (JWT)
 // when authenticated via Discord. The server reads identity from this token
 // rather than the ?id= query param.
+let devToken = null;   // localhost-only test sign-in, see boot()
+
 function authHeaders(extra) {
   const headers = Object.assign({}, extra || {});
-  const token = getSessionToken();
+  const token = getSessionToken() || devToken;
   if (token) headers['Authorization'] = 'Bearer ' + token;
   return headers;
 }
@@ -58,8 +69,24 @@ async function loadState() {
 
   renderGuesses();
 
+  mapWrap.classList.toggle('show', !!data.hasMap);
+  map.setAnswer(gameOver && data.targetWord ? data.targetWord : null);
+  if (data.hasMap) loadMap();
+
   if (gameOver && data.targetWord) {
     showGameOver(data.targetWord, data.guessCount, false);
+  }
+}
+
+// Background dots for today's answer (positions only, no words).
+async function loadMap() {
+  try {
+    const resp = await fetch('/game/map' + getSessionParam(), { headers: authHeaders() });
+    if (!resp.ok) { mapWrap.classList.remove('show'); return; }
+    map.setDots(await resp.arrayBuffer());
+  } catch (e) {
+    console.error('Failed to load map:', e);
+    mapWrap.classList.remove('show');
   }
 }
 
@@ -93,6 +120,9 @@ async function submitGuess() {
     word,
     similarity: result.similarity,
     rank: result.rank,
+    mapRank: result.mapRank,
+    x: result.x,
+    y: result.y,
   });
 
   gameOver = result.isComplete;
@@ -107,6 +137,7 @@ async function submitGuess() {
   input.focus();
 
   if (result.isComplete) {
+    map.setAnswer(result.targetWord);
     showGameOver(result.targetWord, guesses.length, true);
   }
 }
@@ -145,13 +176,14 @@ function renderGuesses() {
     const barWidth = Math.max(2, (g.similarity || 0) * 100);
     const isLatest = g.word === latestWord ? ' latest' : '';
 
-    return '<div class="guess-row temp-' + temp + isLatest + '">' +
+    return '<div class="guess-row temp-' + temp + isLatest + '" data-word="' + g.word + '">' +
       '<span class="guess-word">' + g.word + '</span>' +
       '<div class="guess-bar"><div class="guess-bar-fill" style="width:' + barWidth + '%"></div></div>' +
       '<span class="guess-similarity">' + simPct + '</span>' +
       '<span class="guess-rank">' + rankText + '</span>' +
     '</div>';
   }).join('');
+  map.setGuesses(guesses);
 }
 
 let statusTimeout = null;
@@ -219,6 +251,23 @@ document.getElementById('hint-btn').addEventListener('click', async () => {
   // Keep focus so the mobile keyboard stays up (and doesn't flash out/in).
   document.getElementById('guess-input').focus();
 });
+// Hovering (or tapping) a row in the list labels that guess on the map.
+const guessList = document.getElementById('guess-list');
+const rowWord = e => e.target.closest('.guess-row')?.dataset.word || null;
+guessList.addEventListener('mouseover', e => map.setHighlight(rowWord(e)));
+guessList.addEventListener('mouseleave', () => map.setHighlight(null));
+guessList.addEventListener('click', e => map.setHighlight(rowWord(e)));
+document.getElementById('map-recenter').addEventListener('click', () => map.recenter());
+
+// Collapse/expand the map; the choice is remembered in this browser.
+const MAP_COLLAPSED_KEY = 'semantle_map_collapsed';
+function setMapCollapsed(collapsed) {
+  mapWrap.classList.toggle('collapsed', collapsed);
+  try { localStorage.setItem(MAP_COLLAPSED_KEY, collapsed ? '1' : '0'); } catch { /* storage blocked */ }
+}
+try { mapWrap.classList.toggle('collapsed', localStorage.getItem(MAP_COLLAPSED_KEY) === '1'); } catch { /* storage blocked */ }
+document.getElementById('map-collapse').addEventListener('click', () => setMapCollapsed(true));
+document.getElementById('map-bar').addEventListener('click', () => setMapCollapsed(false));
 document.getElementById('go-close').addEventListener('click', () => {
   document.getElementById('game-over').classList.remove('active');
 });
@@ -231,6 +280,13 @@ async function boot() {
     discordChannelId = discord.channelId;
     discordGuildId = discord.guildId;
     console.log('Session keyed to Discord user:', sessionUserId);
+  } else if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+    // Local testing: sign in as a fixed test user if the server has dev routes on.
+    try {
+      const resp = await fetch('/game/dev-token');
+      if (resp.ok) devToken = (await resp.json()).sessionToken;
+    } catch { /* dev routes off */ }
+    console.log(devToken ? 'Local dev sign-in active' : 'Running outside Discord, using localStorage session');
   } else {
     console.log('Running outside Discord, using localStorage session');
   }

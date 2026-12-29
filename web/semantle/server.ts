@@ -3,7 +3,7 @@ import { Express } from 'express';
 import { SemantleGame } from '../../games/semantle/SemantleGame';
 import { SemanticEngine } from '../../games/semantle/SemanticEngine';
 import { DailyPuzzleRepository } from '../../core/storage/DailyPuzzleRepository';
-import { resolveUserId } from '../../core/auth/ActivityAuth';
+import { resolveUserId, issueSessionToken } from '../../core/auth/ActivityAuth';
 import { validateGuessText } from '../../core/utils/InputValidator';
 import { BaseGameServer, GameServerConfig } from '../../core/web/BaseGameServer';
 import { Logger } from '../../core/utils/Logger';
@@ -185,8 +185,15 @@ async (ctx) => {
     }
   });
 
-  // Reset session (local testing only; needs ENABLE_DEV_ROUTES=1 in .env).
+  // Local testing only (needs ENABLE_DEV_ROUTES=1 in .env).
   if (BaseGameServer.devRoutesEnabled()) {
+    // Session token for a fixed test user, so the page works in a plain
+    // browser on localhost (outside Discord there's no signed-in user, and
+    // anonymous play has no saved game or map).
+    app.get('/game/dev-token', (_req, res) => {
+      res.json({ sessionToken: issueSessionToken({ id: '100000000000000001', username: 'localdev' }) });
+    });
+
     app.post('/game/reset', async (req, res) => {
       const userId = resolveUserId(req);
       log.debug('[reset]', { userId });
