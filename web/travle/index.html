@@ -227,6 +227,23 @@ body { font-family: var(--font-body); background: #0a0e1a; color: #e0e0e0; heigh
   </div>
 </div>
 <style>
+/* Wide screens: the map fills the Activity and the sidebar floats over it on
+   the right as a translucent, blurred panel (same as Semantle's map layout).
+   zoomToCountries() reads --map-inset-right to keep countries out from under it. */
+@media (min-width: 769px) {
+  #map-panel { position: absolute; inset: 0; z-index: 0; --map-inset-right: 412px; }
+  #sidebar {
+    position: absolute; z-index: 1; top: 16px; right: 16px; bottom: 16px;
+    width: 380px; min-width: 0;
+    background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(59, 130, 246, 0.15);
+    border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  #header { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  #guess-list { min-height: 0; }
+  /* Keep Leaflet's credit link visible to the left of the panel. */
+  .leaflet-bottom.leaflet-right { right: 412px; }
+}
 @media (max-width: 768px) {
   body { flex-direction: column; overflow: auto; }
   #map-panel { flex: none; height: 45vh; min-height: 250px; }
@@ -242,6 +259,6 @@ body { font-family: var(--font-body); background: #0a0e1a; color: #e0e0e0; heigh
 }
 </style>
 <script src="leaflet.js"></script>
-<script type="module" src="app-game.js?v=8"></script>
+<script type="module" src="app-game.js?v=9"></script>
 </body>
 </html>

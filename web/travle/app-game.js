@@ -135,7 +135,10 @@ function zoomToCountries(names) {
       bounds.extend(layer.getBounds());
     }
   }
-  if (bounds.isValid()) map.fitBounds(bounds.pad(0.8));
+  // On wide screens the sidebar floats over the right of the map
+  // (--map-inset-right), so fit the countries into the uncovered part.
+  const inset = parseFloat(getComputedStyle(document.getElementById('map')).getPropertyValue('--map-inset-right')) || 0;
+  if (bounds.isValid()) map.fitBounds(bounds.pad(0.8), { paddingBottomRight: [inset, 0] });
 }
 
 function getSessionParam() {
