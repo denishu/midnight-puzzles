@@ -28,18 +28,72 @@ function remember<V>(cache: Map<string, V>, key: string, value: V): void {
 const round4 = (v: number) => Math.round(v * 10000) / 10000;
 const DICT_DIR = path.join(process.cwd(), 'data/dictionaries');
 
+/** Word classes in semantle-wordclass.bin (see scripts/semantle/build-wordclass.ts). */
+export const WORD_OTHER = 0;   // not in the dictionary: valid guess, never ranked
+export const WORD_COMMON = 1;  // ranked; can be a hint
+export const WORD_PROPER = 2;  // ranked; never a hint
+
+/**
+ * One consistent set of data files. Vectors, rankings and map angles must come
+ * from the same set, or ranks and map positions won't agree.
+ */
+interface DataSet {
+  name: string;
+  vectors: string;
+  rankings: string;
+  angles: string;
+  /** Word-class file; null = every word is common (ranked, hintable). */
+  wordClass: string | null;
+  /** Similarity at or above which an unranked guess is "tepid" rather than "cold". */
+  tepid: number;
+}
+
+const DATA_SETS: Record<string, DataSet> = {
+  // All-but-the-top vectors, ranking only dictionary words. The cut-off keeps
+  // the same share of the vocab above it as 25% did with the legacy vectors.
+  abtt: {
+    name: 'abtt', vectors: 'vectors-840b-abtt.bin', rankings: 'rankings-840b-abtt.json',
+    angles: 'semantle-angles-abtt.bin', wordClass: 'semantle-wordclass.bin', tepid: 0.155,
+  },
+  legacy: {
+    name: 'legacy', vectors: 'vectors-840b.bin', rankings: 'rankings-840b.json',
+    angles: 'semantle-angles.bin', wordClass: null, tepid: 0.25,
+  },
+};
+
+/**
+ * Pick the data set: SEMANTLE_DATA=legacy|abtt forces one (a rollback switch
+ * that needs no code change); otherwise abtt if its vectors, rankings and word
+ * classes are all present, else legacy.
+ */
+function chooseDataSet(): DataSet {
+  const forced = process.env.SEMANTLE_DATA;
+  if (forced && DATA_SETS[forced]) return DATA_SETS[forced]!;
+  const a = DATA_SETS.abtt!;
+  const present = [a.vectors, a.rankings, a.wordClass!].every(f => fsSync.existsSync(path.join(DICT_DIR, f)));
+  return present ? a : DATA_SETS.legacy!;
+}
+
 /**
  * Semantic engine for calculating word similarity in Semantle.
  * 
- * Uses precomputed data for fast startup:
+ * Uses precomputed data for fast startup (file names per data set, see DATA_SETS):
  *   - vocab-840b.txt: 120k word vocabulary
- *   - vectors-840b.bin: Float32Array binary vectors (137MB)
- *   - rankings-840b.json: precomputed top-1000 rankings per target word
+ *   - vectors: Float32Array binary vectors (144 MB)
+ *   - rankings: precomputed top-1000 rankings per target word
+ *   - word classes (abtt only): which words may hold a rank, and which are proper nouns
+ *   - map angles: fixed angle per word for the galaxy map
  * 
- * Falls back to old text-based vectors or mock data if new files aren't available.
+ * Falls back to old text-based vectors or mock data if no binary vectors are available.
  */
 export class SemanticEngine {
   private logger: Logger;
+
+  private dataSet: DataSet = chooseDataSet();
+  /** Per-word class (WORD_*); null when every word is common. */
+  private wordClass: Uint8Array | null = null;
+  /** Number of words that may hold a rank (for the map's distance scale). */
+  private rankableCount = 0;
 
   // New binary format
   private vocabWords: string[] = [];
@@ -76,9 +130,10 @@ export class SemanticEngine {
       // Try new binary format first
       const loaded = this.loadBinaryData();
       if (loaded) {
+        this.loadWordClasses();
         this.loadPrecomputedRankings();
         this.loadAngles();
-        this.logger.info(`Semantic engine initialized with ${this.vocabWords.length} words (binary format)`);
+        this.logger.info(`Semantic engine initialized with ${this.vocabWords.length} words (binary format, data set "${this.dataSet.name}", tepid ≥ ${this.dataSet.tepid})`);
         return;
       }
 
@@ -96,7 +151,7 @@ export class SemanticEngine {
 
   private loadBinaryData(): boolean {
     const vocabPath = path.join(DICT_DIR, 'vocab-840b.txt');
-    const vectorsPath = path.join(DICT_DIR, 'vectors-840b.bin');
+    const vectorsPath = path.join(DICT_DIR, this.dataSet.vectors);
 
     if (!fsSync.existsSync(vocabPath) || !fsSync.existsSync(vectorsPath)) {
       return false;
@@ -132,8 +187,49 @@ export class SemanticEngine {
     return true;
   }
 
+  /** Load word classes for the data set. Legacy (or a bad file) = every word common. */
+  private loadWordClasses(): void {
+    const n = this.vocabWords.length;
+    this.rankableCount = n;
+    if (!this.dataSet.wordClass) return;
+    const buf = fsSync.readFileSync(path.join(DICT_DIR, this.dataSet.wordClass));
+    if (buf.length !== n) {
+      // Vectors/rankings of this set assume the filter, so don't run half-configured.
+      throw new Error(`${this.dataSet.wordClass} has ${buf.length} entries but vocab has ${n}`);
+    }
+    this.wordClass = new Uint8Array(buf);
+    this.rankableCount = this.wordClass.reduce((a, c) => a + (c === WORD_OTHER ? 0 : 1), 0);
+    this.logger.info(`Loaded word classes: ${this.rankableCount} of ${n} words can be ranked`);
+  }
+
+  private classOf(i: number): number {
+    return this.wordClass ? this.wordClass[i]! : WORD_COMMON;
+  }
+
+  /** Whether a word may hold a rank (common or proper). Unknown words: false. */
+  isRankable(word: string): boolean {
+    const i = this.vocabIndex.get(word.toLowerCase());
+    return i !== undefined && this.classOf(i) !== WORD_OTHER;
+  }
+
+  /** Whether a word is a proper noun (ranked, but never given as a hint). */
+  isProperNoun(word: string): boolean {
+    const i = this.vocabIndex.get(word.toLowerCase());
+    return i !== undefined && this.classOf(i) === WORD_PROPER;
+  }
+
+  /** Similarity at or above which an unranked guess counts as tepid rather than cold. */
+  getTepidThreshold(): number {
+    return this.dataSet.tepid;
+  }
+
+  /** Name of the loaded data set ('abtt' or 'legacy'). */
+  getDataSetName(): string {
+    return this.dataSet.name;
+  }
+
   private loadPrecomputedRankings(): void {
-    const rankingsPath = path.join(DICT_DIR, 'rankings-840b.json');
+    const rankingsPath = path.join(DICT_DIR, this.dataSet.rankings);
     try {
       const data = JSON.parse(fsSync.readFileSync(rankingsPath, 'utf-8'));
       for (const [target, wordRanks] of Object.entries(data)) {
@@ -151,14 +247,15 @@ export class SemanticEngine {
 
   /** Load the fixed map angles. The map stays disabled if the file is missing or doesn't match the vocab. */
   private loadAngles(): void {
-    const anglesPath = path.join(DICT_DIR, 'semantle-angles.bin');
+    const file = this.dataSet.angles;
+    const anglesPath = path.join(DICT_DIR, file);
     if (!fsSync.existsSync(anglesPath)) {
-      this.logger.warn('semantle-angles.bin not found; map disabled');
+      this.logger.warn(`${file} not found; map disabled`);
       return;
     }
     const buf = fsSync.readFileSync(anglesPath);
     if (buf.length !== this.vocabWords.length * 2) {
-      this.logger.warn(`semantle-angles.bin has ${buf.length / 2} entries but vocab has ${this.vocabWords.length}; map disabled`);
+      this.logger.warn(`${file} has ${buf.length / 2} entries but vocab has ${this.vocabWords.length}; map disabled`);
       return;
     }
     // Copy into an aligned buffer; Buffer offsets from readFileSync aren't guaranteed to be even.
@@ -175,8 +272,12 @@ export class SemanticEngine {
   }
 
   /**
-   * Rank of every vocab word against the target: 0 for the target, 1 for its
-   * nearest word, ... N-1. Indexed by vocab position. ~130 ms, cached per target.
+   * Rank of every vocab word against the target, indexed by vocab position:
+   * 0 for the target, then 1, 2, ... counting only rankable words (so the top
+   * 1000 match the rankings file). A non-rankable word gets the rank it would
+   * take if it were rankable (one past the rankable words above it), so it
+   * still lands in the right place on the map without displacing anyone.
+   * ~130 ms, cached per target.
    */
   private fullRanking(target: string): Uint32Array | null {
     const cached = this.fullRankCache.get(target);
@@ -190,9 +291,15 @@ export class SemanticEngine {
     sims[t] = 2; // the target always ranks first
     const order = new Uint32Array(n);
     for (let i = 0; i < n; i++) order[i] = i;
+    // Ties break by vocab index, the same as scripts/semantle/precompute-rankings.ts.
     order.sort((a, b) => sims[b]! - sims[a]! || a - b);
     const rank = new Uint32Array(n);
-    for (let r = 0; r < n; r++) rank[order[r]!] = r;
+    let next = 0; // rank the next rankable word takes
+    for (let r = 0; r < n; r++) {
+      const w = order[r]!;
+      if (w === t || this.classOf(w) !== WORD_OTHER) rank[w] = next++;
+      else rank[w] = Math.max(1, next);
+    }
 
     remember(this.fullRankCache, target, rank);
     return rank;
@@ -205,7 +312,7 @@ export class SemanticEngine {
     const w = this.vocabIndex.get(guessWord.toLowerCase());
     const rank = this.fullRanking(target);
     if (w === undefined || !rank) return null;
-    const { x, y } = mapPosition(rank[w]!, decodeAngle(this.angles[w]!), this.vocabWords.length);
+    const { x, y } = mapPosition(rank[w]!, decodeAngle(this.angles[w]!), this.rankableCount);
     return { rank: rank[w]!, x: round4(x), y: round4(y) };
   }
 
@@ -231,7 +338,7 @@ export class SemanticEngine {
     }
     const buf = Buffer.alloc(ids.length * 4);
     ids.forEach((w, k) => {
-      const { x, y } = mapPosition(rank[w]!, decodeAngle(this.angles![w]!), n);
+      const { x, y } = mapPosition(rank[w]!, decodeAngle(this.angles![w]!), this.rankableCount);
       buf.writeInt16LE(Math.round(x * MAP_INT16_SCALE), k * 4);
       buf.writeInt16LE(Math.round(y * MAP_INT16_SCALE), k * 4 + 2);
     });
@@ -346,16 +453,24 @@ export class SemanticEngine {
       targetRank = Math.floor(bestRank / 2);
     }
 
-    let best = candidates[0]!;
-    let bestDiff = Math.abs(best[1] - targetRank);
-    for (const candidate of candidates) {
+    let bestIdx = 0;
+    let bestDiff = Math.abs(candidates[0]![1] - targetRank);
+    candidates.forEach((candidate, i) => {
       const diff = Math.abs(candidate[1] - targetRank);
       if (diff < bestDiff) {
-        best = candidate;
+        bestIdx = i;
         bestDiff = diff;
       }
-    }
+    });
 
+    // Never hint a proper noun: step one rank closer to the answer until the
+    // pick is a common word. If every closer one is a proper noun, step outward.
+    let pick = -1;
+    for (let i = bestIdx; i >= 0 && pick < 0; i--) if (!this.isProperNoun(candidates[i]![0])) pick = i;
+    for (let i = bestIdx + 1; i < candidates.length && pick < 0; i++) if (!this.isProperNoun(candidates[i]![0])) pick = i;
+    if (pick < 0) return null;
+
+    const best = candidates[pick]!;
     return { word: best[0], rank: best[1] };
   }
 
@@ -396,7 +511,7 @@ export class SemanticEngine {
 
     const sims: Array<{ word: string; sim: number }> = [];
     for (let i = 0; i < this.vocabWords.length; i++) {
-      if (i === targetIdx) continue;
+      if (i === targetIdx || this.classOf(i) === WORD_OTHER) continue;
       const sim = this.cosineSimilarityBinary(targetIdx, i);
       if (sim > 0) sims.push({ word: this.vocabWords[i]!, sim });
     }

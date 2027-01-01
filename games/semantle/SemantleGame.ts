@@ -224,7 +224,7 @@ export class SemantleGame implements Game {
       }
     } else {
       // Word is not in top 1000
-      if (similarity < 0.25) {
+      if (similarity < this.semanticEngine.getTepidThreshold()) {
         feedback = `❄️ Cold (${(similarity * 100).toFixed(2)}%)`;
       } else {
         feedback = `🌊 Tepid (${(similarity * 100).toFixed(2)}%)`;
@@ -270,7 +270,7 @@ export class SemantleGame implements Game {
    * Get similarity thresholds for the 1st, 10th, and 1000th most similar words.
    * Used by the web UI to show reference points.
    */
-  getSimilarityThresholds(targetWord: string): { rank1: number | null; rank10: number | null; rank1000: number | null } {
+  getSimilarityThresholds(targetWord: string): { rank1: number | null; rank10: number | null; rank1000: number | null; tepid: number } {
     const data = this.semanticEngine.getSemanticData(targetWord);
     let rank1: number | null = null;
     let rank10: number | null = null;
@@ -284,7 +284,9 @@ export class SemantleGame implements Game {
       if (rank === 1000) rank1000 = sim;
     }
 
-    return { rank1, rank10, rank1000 };
+    // tepid: cut-off between Cold and Tepid for unranked guesses, so the
+    // Activity uses the same value as the server's feedback.
+    return { rank1, rank10, rank1000, tepid: this.semanticEngine.getTepidThreshold() };
   }
 
   /**
