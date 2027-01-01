@@ -8,8 +8,12 @@
  * 
  * Outputs:
  *   - rankings-840b.json — { targetWord: { word: rank, ... }, ... }
+ *
+ * With --abtt it instead reads vectors-840b-abtt.bin and semantle-wordclass.bin,
+ * ranks only common and proper words (class 1 or 2; typos and foreign words
+ * never take a position), and writes rankings-840b-abtt.json.
  * 
- * Usage: npx ts-node scripts/semantle/precompute-rankings.ts
+ * Usage: npx ts-node scripts/semantle/precompute-rankings.ts [--abtt]
  */
 
 import * as fs from 'fs';
@@ -18,6 +22,17 @@ import * as path from 'path';
 const DICT_DIR = path.join(__dirname, '../../data/dictionaries');
 const VECTOR_DIM = 300;
 const TOP_K = 1000;
+const ABTT = process.argv.includes('--abtt');
+const VECTORS_FILE = ABTT ? 'vectors-840b-abtt.bin' : 'vectors-840b.bin';
+const OUT_FILE = ABTT ? 'rankings-840b-abtt.json' : 'rankings-840b.json';
+
+/** Which words may hold a rank: all of them, or (with --abtt) common + proper words only. */
+function loadRankable(vocabSize: number): Uint8Array {
+  if (!ABTT) return new Uint8Array(vocabSize).fill(1);
+  const cls = fs.readFileSync(path.join(DICT_DIR, 'semantle-wordclass.bin'));
+  if (cls.length !== vocabSize) throw new Error(`semantle-wordclass.bin has ${cls.length} entries, vocab has ${vocabSize}`);
+  return Uint8Array.from(cls, c => (c === 1 || c === 2 ? 1 : 0));
+}
 
 function loadVocab(): string[] {
   const raw = fs.readFileSync(path.join(DICT_DIR, 'vocab-840b.txt'), 'utf-8');
@@ -25,7 +40,7 @@ function loadVocab(): string[] {
 }
 
 function loadVectors(vocabSize: number): Float32Array {
-  const buf = fs.readFileSync(path.join(DICT_DIR, 'vectors-840b.bin'));
+  const buf = fs.readFileSync(path.join(DICT_DIR, VECTORS_FILE));
   return new Float32Array(buf.buffer, buf.byteOffset, vocabSize * VECTOR_DIM);
 }
 
@@ -72,6 +87,8 @@ async function main() {
 
   console.log('Precomputing norms...');
   const norms = precomputeNorms(vectors, vocab.length);
+  const rankable = loadRankable(vocab.length);
+  console.log(`  ${VECTORS_FILE}; ${rankable.reduce((a, b) => a + b, 0)} rankable words`);
 
   console.log('Loading targets...');
   const targets = loadTargets();
@@ -107,7 +124,7 @@ async function main() {
     // Compute similarity to all vocab words
     const sims: Array<{ word: string; sim: number }> = [];
     for (let i = 0; i < vocab.length; i++) {
-      if (i === target.index) continue; // skip self
+      if (i === target.index || !rankable[i]) continue; // skip self and unrankable words
       const sim = cosineSim(vectors, norms, target.index, i);
       sims.push({ word: vocab[i]!, sim });
     }
@@ -130,7 +147,7 @@ async function main() {
   }
 
   // Write output
-  const outPath = path.join(DICT_DIR, 'rankings-840b.json');
+  const outPath = path.join(DICT_DIR, OUT_FILE);
   fs.writeFileSync(outPath, JSON.stringify(rankings));
   const sizeMB = (fs.statSync(outPath).size / 1024 / 1024).toFixed(1);
   console.log(`\nWrote ${outPath} (${sizeMB} MB, ${Object.keys(rankings).length} targets)`);
