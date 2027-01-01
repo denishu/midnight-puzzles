@@ -35,8 +35,12 @@ describeVectors('SemanticEngine', () => {
 
   describe('cosine similarity', () => {
     it('returns high similarity for related words', () => {
+      // Absolute values depend on the data set (all-but-the-top vectors score
+      // lower across the board), so compare with the tepid cut-off and an
+      // unrelated pair instead of a fixed number.
       const sim = engine.calculateSimilarity('river', 'stream');
-      expect(sim).toBeGreaterThan(0.4);
+      expect(sim).toBeGreaterThan(1.5 * engine.getTepidThreshold());
+      expect(sim).toBeGreaterThan(engine.calculateSimilarity('river', 'computer') + 0.2);
     });
 
     it('returns low similarity for unrelated words', () => {
@@ -125,6 +129,76 @@ describeVectors('SemanticEngine', () => {
       const hint1 = engine.getHintWord('river', null, new Set());
       const hint2 = engine.getHintWord('river', null, new Set([hint1!.word]));
       expect(hint2!.word).not.toBe(hint1!.word);
+    });
+  });
+
+  // The checks below describe the all-but-the-top data set (word classes from
+  // SCOWL). They skip themselves if the legacy files are loaded instead.
+  const onAbtt = () => engine.getDataSetName() === 'abtt';
+
+  describe('word classes (abtt data set)', () => {
+    it('loads the abtt data set when its files are present', () => {
+      if (!onAbtt()) return;
+      expect(engine.getTepidThreshold()).toBeCloseTo(0.155, 3);
+    });
+
+    it('ranks common words and proper nouns, but not typos or foreign words', () => {
+      if (!onAbtt()) return;
+      expect(engine.isRankable('bank')).toBe(true);
+      expect(engine.isRankable('citibank')).toBe(true);
+      expect(engine.isProperNoun('citibank')).toBe(true);
+      expect(engine.isProperNoun('bank')).toBe(false);
+      for (const w of ['sping', 'autum', 'printemps']) {
+        expect(engine.isValidWord(w)).toBe(true);   // still a valid guess
+        expect(engine.isRankable(w)).toBe(false);   // but never ranked
+      }
+    });
+
+    it('never puts a non-dictionary word in the top 1000', () => {
+      if (!onAbtt()) return;
+      for (const target of ['spring', 'light', 'travel', 'bank']) {
+        for (const word of engine.getSemanticData(target).rankings.keys()) {
+          expect(engine.isRankable(word)).toBe(true);
+        }
+      }
+    });
+
+    it('lets proper nouns hold real ranks', () => {
+      if (!onAbtt()) return;
+      const rank = engine.getWordRank('bank', 'citibank');
+      expect(rank).not.toBeNull();
+      expect(rank!).toBeLessThanOrEqual(100);
+    });
+
+    it('gives a non-dictionary guess no rank but still a map position', () => {
+      if (!onAbtt()) return;
+      expect(engine.getWordRank('spring', 'sping')).toBeNull();
+      const p = engine.getMapPoint('spring', 'sping')!;
+      // Placed where it would rank, right next to the answer, without taking a number.
+      expect(p.rank).toBeLessThan(10);
+      expect(engine.getMapPoint('spring', 'summer')!.rank).toBe(1);
+    });
+  });
+
+  describe('hints skip proper nouns', () => {
+    it('steps one rank closer when the pick would be a proper noun', () => {
+      if (!onAbtt()) return;
+      // Best rank 12 aims the hint at #6; for bank that is a proper noun (hsbc).
+      const aimed = [...engine.getSemanticData('bank').rankings.entries()].find(([, r]) => r === 6)![0];
+      expect(engine.isProperNoun(aimed)).toBe(true);
+      const hint = engine.getHintWord('bank', 12, new Set())!;
+      expect(engine.isProperNoun(hint.word)).toBe(false);
+      expect(hint.rank).toBeLessThan(6);
+    });
+
+    it('never returns a proper noun across many answers and best ranks', () => {
+      if (!onAbtt()) return;
+      for (const target of ['bank', 'holiday', 'technology', 'king', 'music']) {
+        for (const best of [null, 1000, 400, 80, 20, 12, 6, 3]) {
+          const hint = engine.getHintWord(target, best, new Set());
+          if (hint) expect(engine.isProperNoun(hint.word)).toBe(false);
+        }
+      }
     });
   });
 
