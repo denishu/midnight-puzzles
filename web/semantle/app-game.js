@@ -60,6 +60,11 @@ async function loadState() {
   // Show similarity thresholds
   if (data.thresholds) {
     const t = data.thresholds;
+    if (typeof t.tepid === 'number') {
+      tepidCutoff = t.tepid;
+      const pct = +(t.tepid * 100).toFixed(1) + '%';
+      document.querySelectorAll('.tepid-cutoff').forEach(el => { el.textContent = pct; });
+    }
     const fmt = (v) => v != null ? (v * 100).toFixed(2) + '%' : '?';
     document.getElementById('hints').innerHTML =
       'The nearest word has a similarity of <span>' + fmt(t.rank1) + '</span>. ' +
@@ -142,19 +147,23 @@ async function submitGuess() {
   }
 }
 
+// Cold/tepid cut-off for unranked guesses; the server sends the real value
+// with /game/state (it depends on which word vectors it uses).
+let tepidCutoff = 0.25;
+
 function getTemp(rank, similarity) {
   if (rank === 0) return 'correct';
   if (rank && rank <= 10) return 'hot';
   if (rank && rank <= 100) return 'warm';
   if (rank && rank <= 1000) return 'ranked';
-  if (similarity >= 0.25) return 'tepid';
+  if (similarity >= tepidCutoff) return 'tepid';
   return 'cold';
 }
 
 function getRankText(rank, similarity) {
   if (rank === 0) return '🎯 FOUND';
   if (rank) return '#' + rank;
-  if (similarity >= 0.25) return '🌊 Tepid';
+  if (similarity >= tepidCutoff) return '🌊 Tepid';
   return '❄️ Cold';
 }
 

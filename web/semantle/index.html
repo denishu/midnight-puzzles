@@ -253,13 +253,13 @@ body {
 <div id="info-popup" class="mp-infopopup">
   <div class="mp-infocard">
     <h2>How to Play</h2>
-    <p>Guess the secret word using <b>semantic similarity</b> — how closely related words are in meaning, not spelling. Words in the top 1000 most similar get a numbered rank; the closer to #1, the warmer you are.</p>
+    <p>Guess the secret word using <b>semantic similarity</b> — how closely related words are in meaning, not spelling. Words in the top 1000 most similar get a numbered rank; the closer to #1, the warmer you are. Misspellings and non-English words can be guessed but never get a rank.</p>
     <p>
       <span class="mp-legend" style="background:#ef4444"></span> Hot — top 10, very close<br>
       <span class="mp-legend" style="background:#f59e0b"></span> Warm — top 100<br>
       <span class="mp-legend" style="background:#a855f7"></span> Ranked — top 1000<br>
-      <span class="mp-legend" style="background:#60a5fa"></span> Tepid — above 25% similarity<br>
-      <span class="mp-legend" style="background:hsl(250,15%,45%)"></span> Cold — below 25% similarity
+      <span class="mp-legend" style="background:#60a5fa"></span> Tepid — above <span class="tepid-cutoff">25%</span> similarity<br>
+      <span class="mp-legend" style="background:hsl(250,15%,45%)"></span> Cold — below <span class="tepid-cutoff">25%</span> similarity
     </p>
     <p>The <b>map</b> places every word by meaning: the secret word is at the centre, and closer dots are more similar. Your guesses light up in their colour. Drag to pan, scroll or pinch to zoom, and hover or tap a guess to see its name.</p>
     <p>Use the 💡 button for a hint. Keep guessing until you find the exact word!</p>
@@ -267,6 +267,6 @@ body {
   </div>
 </div>
 
-<script type="module" src="app-game.js?v=9"></script>
+<script type="module" src="app-game.js?v=10"></script>
 </body>
 </html>
