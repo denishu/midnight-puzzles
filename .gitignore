@@ -51,10 +51,13 @@ temp/
 data/dictionaries/semantic-vectors.txt
 data/dictionaries/glove.*.txt
 data/dictionaries/rankings-840b.json
+data/dictionaries/rankings-840b-abtt.json
 *.vec
 *.bin
 # Semantle map angles (234 KB, server-only; built by scripts/semantle/build-angles.ts)
 !data/dictionaries/semantle-angles.bin
+# Semantle word classes (120 KB; built by scripts/semantle/build-wordclass.ts)
+!data/dictionaries/semantle-wordclass.bin
 
 data/raw/
 # Docker
