@@ -25,6 +25,7 @@
  * Usage:
  *   npx ts-node -T scripts/semantle/build-angles.ts [--clusters 500] [--sample 20000]
  *     [--iters 12] [--twist 0.8] [--reuse]   (--reuse skips the layout and reads the angle file)
+ *     [--abtt]   use vectors-840b-abtt.bin; write semantle-angles-abtt.bin and tmp/semantle-maps-abtt/
  */
 import * as fs from 'fs';
 import * as path from 'path';
@@ -33,11 +34,15 @@ import { Resvg } from '@resvg/resvg-js';
 const DIM = 300;
 const ROOT = process.cwd();
 const DICT = path.join(ROOT, 'data/dictionaries');
-const ANGLES_FILE = path.join(DICT, 'semantle-angles.bin');
-const OUT_DIR = path.join(ROOT, 'tmp/semantle-maps');
 const TAU = Math.PI * 2;
 
 const args = process.argv.slice(2);
+// --abtt: lay out the all-but-the-top vectors into a separate angle file, so
+// the live map keeps using the current one until the engine switches over.
+const ABTT = args.includes('--abtt');
+const VECTORS_FILE = ABTT ? 'vectors-840b-abtt.bin' : 'vectors-840b.bin';
+const ANGLES_FILE = path.join(DICT, ABTT ? 'semantle-angles-abtt.bin' : 'semantle-angles.bin');
+const OUT_DIR = path.join(ROOT, ABTT ? 'tmp/semantle-maps-abtt' : 'tmp/semantle-maps');
 const arg = (name: string, def: number) => {
   const i = args.indexOf('--' + name);
   return i >= 0 ? Number(args[i + 1]) : def;
@@ -75,7 +80,7 @@ const log = (msg: string) => console.log(`[${((Date.now() - t0) / 1000).toFixed(
 const vocab = fs.readFileSync(path.join(DICT, 'vocab-840b.txt'), 'utf-8').split('\n').map(w => w.trim()).filter(Boolean);
 const N = vocab.length;
 const index = new Map(vocab.map((w, i) => [w, i] as const));
-const raw = fs.readFileSync(path.join(DICT, 'vectors-840b.bin'));
+const raw = fs.readFileSync(path.join(DICT, VECTORS_FILE));
 // readFileSync gives us our own copy, so normalising in place is safe.
 const U = new Float32Array(raw.buffer, raw.byteOffset, N * DIM);
 for (let i = 0; i < N; i++) {

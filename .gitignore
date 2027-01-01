@@ -56,6 +56,7 @@ data/dictionaries/rankings-840b-abtt.json
 *.bin
 # Semantle map angles (234 KB, server-only; built by scripts/semantle/build-angles.ts)
 !data/dictionaries/semantle-angles.bin
+!data/dictionaries/semantle-angles-abtt.bin
 # Semantle word classes (120 KB; built by scripts/semantle/build-wordclass.ts)
 !data/dictionaries/semantle-wordclass.bin
 
