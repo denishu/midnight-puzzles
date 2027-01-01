@@ -41,7 +41,34 @@ Large data files not in git (GloVe vectors, precomputed rankings) must be copied
 scp data/dictionaries/vectors-840b.bin root@YOUR_IP:/root/midnight-puzzles/data/dictionaries/
 scp data/dictionaries/rankings-840b.json root@YOUR_IP:/root/midnight-puzzles/data/dictionaries/
 scp data/dictionaries/semantic-vectors.txt root@YOUR_IP:/root/midnight-puzzles/data/dictionaries/
+# Semantle "abtt" data set (filler-word fix); see "Semantle data sets" below
+scp data/dictionaries/vectors-840b-abtt.bin root@YOUR_IP:/root/midnight-puzzles/data/dictionaries/
+scp data/dictionaries/rankings-840b-abtt.json root@YOUR_IP:/root/midnight-puzzles/data/dictionaries/
 ```
+
+### Semantle data sets
+
+Semantle loads one consistent set of vectors, rankings and map angles:
+
+| Set | Files | Cold/tepid cut-off |
+|---|---|---|
+| `abtt` | `vectors-840b-abtt.bin`, `rankings-840b-abtt.json`, `semantle-angles-abtt.bin`, `semantle-wordclass.bin` | 15.5% |
+| `legacy` | `vectors-840b.bin`, `rankings-840b.json`, `semantle-angles.bin` | 25% |
+
+It uses `abtt` when that set's vectors, rankings and word-class file are all
+present, otherwise `legacy`. The angle and word-class files are in git; the
+vectors and rankings must be scp'd (above). Check which set loaded with
+`pm2 logs semantle-web`: the startup line says `data set "abtt"` or `"legacy"`.
+
+- **Switching over:** guesses keep the rank they were scored with, so switch
+  just **after 00:00 UTC** (new puzzle, few guesses yet): scp the two files,
+  then `pm2 restart semantle semantle-web`. Until the files are there, pulling
+  new code changes nothing.
+- **Rolling back:** add `SEMANTLE_DATA=legacy` to `.env` and
+  `pm2 restart semantle semantle-web`. No code change or file deletion needed.
+- **Rebuilding the data** (local): `build-wordclass.ts`, `build-vectors-abtt.ts`,
+  `precompute-rankings.ts --abtt`, then `build-angles.ts --abtt`, all in
+  `scripts/semantle/`.
 
 The Discord SDK bundle (`web/*/dist/discord-sdk.js`) is **built automatically** by
 `npm run build` — the `build` script runs `tsc && npm run build:sdk`, which bundles
