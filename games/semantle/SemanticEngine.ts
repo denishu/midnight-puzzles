@@ -218,6 +218,11 @@ export class SemanticEngine {
     return i !== undefined && this.classOf(i) === WORD_PROPER;
   }
 
+  /** Number of words that can hold a rank (all words on the legacy data set). */
+  getRankableCount(): number {
+    return this.rankableCount;
+  }
+
   /** Similarity at or above which an unranked guess counts as tepid rather than cold. */
   getTepidThreshold(): number {
     return this.dataSet.tepid;
@@ -317,9 +322,12 @@ export class SemanticEngine {
   }
 
   /**
-   * Background dots for the map: one Int16 (x, y) pair per word, little-endian,
-   * scaled by MAP_INT16_SCALE, in random order and without the words or the
-   * target itself. ~480 KB, cached per target.
+   * Background dots for the map: one Int16 (x, y) pair per rankable word,
+   * little-endian, scaled by MAP_INT16_SCALE, in random order and without the
+   * words or the target itself. Non-rankable words (typos, foreign words) are
+   * left out: drawn near the answer they'd look like close words waiting to be
+   * found, yet guessing them gives no rank. A non-rankable word the player
+   * guesses still gets a position from getMapPoint. ~330 KB (abtt), cached per target.
    */
   getMapBuffer(targetWord: string): Buffer | null {
     const target = targetWord.toLowerCase();
@@ -331,7 +339,7 @@ export class SemanticEngine {
 
     const n = this.vocabWords.length;
     const ids: number[] = [];
-    for (let i = 0; i < n; i++) if (i !== t) ids.push(i);
+    for (let i = 0; i < n; i++) if (i !== t && this.classOf(i) !== WORD_OTHER) ids.push(i);
     for (let i = ids.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [ids[i], ids[j]] = [ids[j]!, ids[i]!];

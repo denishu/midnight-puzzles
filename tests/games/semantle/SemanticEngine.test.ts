@@ -231,9 +231,10 @@ describeVectors('SemanticEngine', () => {
       expect(engine.getMapPoint('river', 'xyzzyplugh')).toBeNull();
     });
 
-    it('sends one point per word except the answer, all inside the disc', () => {
+    it('sends one point per rankable word except the answer, all inside the disc', () => {
       const buf = engine.getMapBuffer('river')!;
-      expect(buf.length).toBe((engine.getVocabularySize() - 1) * 4);
+      // Typos and foreign words are left out of the background dots.
+      expect(buf.length).toBe((engine.getRankableCount() - 1) * 4);
       let minR = Infinity, maxR = 0;
       for (let k = 0; k < buf.length; k += 4) {
         const r = Math.hypot(buf.readInt16LE(k), buf.readInt16LE(k + 2)) / 32767;
