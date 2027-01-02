@@ -128,6 +128,7 @@ async function submitGuess() {
     mapRank: result.mapRank,
     x: result.x,
     y: result.y,
+    hinted: !!result.hinted,
   });
 
   gameOver = result.isComplete;
@@ -186,7 +187,9 @@ function renderGuesses() {
     const isLatest = g.word === latestWord ? ' latest' : '';
 
     return '<div class="guess-row temp-' + temp + isLatest + '" data-word="' + g.word + '">' +
-      '<span class="guess-word">' + g.word + '</span>' +
+      '<span class="guess-word"><span class="guess-text">' + g.word + '</span>' +
+        (g.hinted ? '<span class="guess-hint" title="From a hint" aria-label="from a hint">💡</span>' : '') +
+      '</span>' +
       '<div class="guess-bar"><div class="guess-bar-fill" style="width:' + barWidth + '%"></div></div>' +
       '<span class="guess-similarity">' + simPct + '</span>' +
       '<span class="guess-rank">' + rankText + '</span>' +

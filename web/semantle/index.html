@@ -133,7 +133,9 @@ body {
   #app:has(#map-wrap.show:not(.collapsed)) #header { background: none; padding: 20px 20px 16px; }
   #app:has(#map-wrap.show:not(.collapsed)) #input-area { padding: 14px 20px; }
   #app:has(#map-wrap.show:not(.collapsed)) #guess-list { padding: 12px 16px; min-height: 0; }
-  #app:has(#map-wrap.show:not(.collapsed)) .guess-bar { flex-basis: 90px; }
+  /* The floating panel is only 380 px wide: tighter columns so words keep ~110 px. */
+  #app:has(#map-wrap.show:not(.collapsed)) #guess-list { padding: 12px; }
+  #app:has(#map-wrap.show:not(.collapsed)) .guess-row { grid-template-columns: minmax(0, 1fr) 70px 50px 64px; gap: 10px; }
 }
 
 /* Guess list */
@@ -142,8 +144,11 @@ body {
   /* Dark scrollbar instead of the browser's default light one. */
   color-scheme: dark; scrollbar-color: var(--card-border) transparent;
 }
+/* Fixed columns (word | bar | % | rank) so the bars line up on every row,
+   whatever the word length or rank label. */
 .guess-row {
-  display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--bar-w, 120px) 62px 76px;
+  align-items: center; gap: 12px; padding: 10px 14px;
   border-radius: var(--radius-md); margin-bottom: 6px; font-size: 14px;
   background: var(--card); border: 1px solid var(--card-border);
   transition: border-color var(--t-fast), box-shadow var(--t-fast);
@@ -153,10 +158,20 @@ body {
   border-color: var(--game-accent); box-shadow: 0 0 0 2px hsla(270, 70%, 60%, 0.25);
 }
 @keyframes rowIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
-.guess-word { flex: 1; font-weight: 600; text-transform: lowercase; color: var(--fg); }
-.guess-similarity { width: 70px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
-.guess-rank { width: 80px; text-align: right; font-weight: 700; font-size: 12px; }
-.guess-bar { flex: 0 0 120px; height: 10px; border-radius: 5px; background: hsl(250, 25%, 22%); overflow: hidden; }
+.guess-word {
+  font-weight: 600; text-transform: lowercase; color: var(--fg);
+  display: flex; align-items: center; gap: 6px; min-width: 0;
+}
+.guess-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.guess-hint { font-size: 12px; flex-shrink: 0; }
+@media (max-width: 600px) {
+  /* Narrow screens: smaller bar and number columns so the word keeps ~130 px. */
+  #guess-list { padding: 12px; }
+  .guess-row { grid-template-columns: minmax(0, 1fr) 56px 50px 64px; gap: 10px; padding: 10px 12px; }
+}
+.guess-similarity { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.guess-rank { text-align: right; font-weight: 700; font-size: 12px; white-space: nowrap; }
+.guess-bar { height: 10px; border-radius: 5px; background: hsl(250, 25%, 22%); overflow: hidden; }
 .guess-bar-fill { height: 100%; border-radius: 5px; transition: width 0.3s ease; }
 
 /* Temperature colors — cold to hot, tuned for the dark track */
@@ -267,6 +282,6 @@ body {
   </div>
 </div>
 
-<script type="module" src="app-game.js?v=10"></script>
+<script type="module" src="app-game.js?v=11"></script>
 </body>
 </html>

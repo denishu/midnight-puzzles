@@ -78,6 +78,7 @@ async (ctx) => {
         word: g.word,
         similarity: g.similarity,
         rank: g.rank,
+        hinted: !!g.hinted,
         ...mapFields(targetWord, g.word),
       }));
 
@@ -137,6 +138,9 @@ async (ctx) => {
         similarity: result.data?.similarity,
         rank: result.data?.rank,
         ...(result.isValid ? mapFields(targetWord, cleanWord) : {}),
+        hinted: result.isValid
+          ? !!(currentState.session.gameData.guesses || []).find((g: any) => g.word === cleanWord.toLowerCase().trim())?.hinted
+          : undefined,
         bestRank: result.data?.bestRank,
         targetWord: result.isComplete ? result.data?.result?.targetWord : undefined,
         serverGuessCount,

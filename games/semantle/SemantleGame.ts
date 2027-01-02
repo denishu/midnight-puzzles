@@ -164,7 +164,9 @@ export class SemantleGame implements Game {
       similarity,
       rank,
       attemptNumber: session.attempts + 1,
-      timestamp: new Date()
+      timestamp: new Date(),
+      // True if this word was given as a hint before being guessed.
+      hinted: (session.gameData.hintedWords || []).includes(guessWord),
     };
     
     previousGuesses.push(guessData);
@@ -323,7 +325,18 @@ export class SemantleGame implements Game {
     const guessedWords = new Set(guesses.map(g => g.word));
     const bestRank = session.gameData.bestRank;
 
-    return this.semanticEngine.getHintWord(targetWord, bestRank, guessedWords);
+    const hint = this.semanticEngine.getHintWord(targetWord, bestRank, guessedWords);
+    if (hint) {
+      // Remember hinted words so a later guess of one is marked as hinted
+      // (shown with a 💡 in the Activity), whether it's guessed there or via the bot.
+      const hinted: string[] = session.gameData.hintedWords || [];
+      if (!hinted.includes(hint.word)) {
+        hinted.push(hint.word);
+        session.gameData.hintedWords = hinted;
+        await this.sessionManager.updateSession(sessionId, session.gameData);
+      }
+    }
+    return hint;
   }
 
   /**
